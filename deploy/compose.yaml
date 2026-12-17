@@ -1,0 +1,52 @@
+x-server: &server
+  image: "${HIVE_IMAGE:-hive-rust:local}"
+  pull_policy: never
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,noexec,size=512m,mode=1777
+  volumes:
+    - state:/var/lib/hive
+    - type: bind
+      source: "${HIVE_TLS_DIR:?set HIVE_TLS_DIR to the directory of server certificates and policy}"
+      target: /run/hive
+      read_only: true
+      bind:
+        create_host_path: false
+  pids_limit: 128
+  cpus: 2
+  mem_limit: 5g
+  stop_grace_period: 40s
+  restart: "on-failure:3"
+  logging:
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  hs2:
+    <<: *server
+    command: >-
+      hiveserver2 --listen 0.0.0.0:10000 --admin-listen 127.0.0.1:9000
+      --tls-cert /run/hive/server.pem --tls-key /run/hive/server.key
+      --client-ca /run/hive/ca.pem --access-policy /run/hive/policy.json
+      --audit-log hs2-audit.jsonl --io-timeout-secs 360
+    ports:
+      - "127.0.0.1:${HIVE_HS2_PORT:-10000}:10000"
+  hms:
+    <<: *server
+    depends_on:
+      hs2:
+        condition: service_healthy
+    command: >-
+      metastore --listen 0.0.0.0:9083 --admin-listen 127.0.0.1:9000
+      --tls-cert /run/hive/server.pem --tls-key /run/hive/server.key
+      --client-ca /run/hive/ca.pem --access-policy /run/hive/policy.json
+      --audit-log hms-audit.jsonl
+    ports:
+      - "127.0.0.1:${HIVE_HMS_PORT:-9083}:9083"
+
+volumes:
+  state: {}

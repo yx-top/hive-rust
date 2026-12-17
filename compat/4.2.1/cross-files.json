@@ -1,0 +1,56 @@
+[
+  {
+    "format": "TEXTFILE",
+    "producer": "hive",
+    "status": "passed",
+    "sha256": [
+      "c33d5f16bb97655c01bf101f006f7d228a754c19a369111733eca692450172c3"
+    ],
+    "row_count": 3
+  },
+  {
+    "format": "TEXTFILE",
+    "producer": "rust",
+    "status": "passed",
+    "sha256": [
+      "c33d5f16bb97655c01bf101f006f7d228a754c19a369111733eca692450172c3"
+    ],
+    "row_count": 3
+  },
+  {
+    "format": "ORC",
+    "producer": "hive",
+    "status": "passed",
+    "sha256": [
+      "f286df30574ab5fe4b5bacbb2ea10fbd2ce65c2a41634213aa07ebe74f7cb4ef"
+    ],
+    "row_count": 3
+  },
+  {
+    "format": "ORC",
+    "producer": "rust",
+    "status": "passed",
+    "sha256": [
+      "e4e9d4f455a253ffb5ae0f562a248120183effa3a3013ebf3397e479f11c8422"
+    ],
+    "row_count": 3
+  },
+  {
+    "format": "PARQUET",
+    "producer": "hive",
+    "status": "passed",
+    "sha256": [
+      "f6cd6cc0f72db783d08737cbe4bd97dca8ff8b7497ee01b0557885cbd5ae7d99"
+    ],
+    "row_count": 3
+  },
+  {
+    "format": "PARQUET",
+    "producer": "rust",
+    "status": "passed",
+    "sha256": [
+      "84be3f53aa9f6a6083b526240b7eaedd7be05dc5aafc1d74cfe30808f7894cce"
+    ],
+    "row_count": 3
+  }
+]

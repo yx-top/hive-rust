@@ -1,0 +1,39 @@
+{
+  "format_version": 1,
+  "upstream_commit": "5399e73aade192795d867ae6be9c6423068024f6",
+  "evidence_kind": "source_derived",
+  "upstream_execution": "not_run",
+  "cases": [
+    {
+      "id": "SQL-UNICODE-001",
+      "source": "ql/src/test/queries/clientpositive/insert_values_nonascii.q",
+      "adaptation": "Retain the upstream literal data and multi-row INSERT. Use STRING for both columns to exercise the initial supported type surface. Character padding, transaction manager and upstream execution are separate pending checks.",
+      "setup": [
+        "CREATE TABLE compat_unicode (t1 STRING, t2 STRING)",
+        "INSERT INTO compat_unicode VALUES ('Абвгде Garçu 谢谢', 'Kôkaku ありがとう'), ('ございます', 'kidôtai한국어')"
+      ],
+      "query": "SELECT t1, t2 FROM compat_unicode",
+      "comparison": "row_multiset",
+      "rows": [
+        ["Абвгде Garçu 谢谢", "Kôkaku ありがとう"],
+        ["ございます", "kidôtai한국어"]
+      ]
+    },
+    {
+      "id": "SQL-VALUES-001",
+      "source": "ql/src/test/queries/clientpositive/insert_values_non_partitioned.q",
+      "adaptation": "Project upstream rows to INT, BIGINT, BOOLEAN and STRING. Retain literal values and the all-NULL row. ORC, bucketing, ACID, decimal/time/char/varchar and sorted results remain pending.",
+      "setup": [
+        "CREATE TABLE compat_values (i INT, bi BIGINT, b BOOLEAN, s STRING)",
+        "INSERT INTO compat_values VALUES (65537, 4294967297, true, 'mary had a little lamb'), (NULL, NULL, NULL, NULL), (6553, NULL, false, 'its fleece was white as snow')"
+      ],
+      "query": "SELECT i, bi, b, s FROM compat_values",
+      "comparison": "row_multiset",
+      "rows": [
+        [65537, 4294967297, true, "mary had a little lamb"],
+        [null, null, null, null],
+        [6553, null, false, "its fleece was white as snow"]
+      ]
+    }
+  ]
+}

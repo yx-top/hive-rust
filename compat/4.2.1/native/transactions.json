@@ -1,0 +1,28 @@
+{
+  "format_version": 1,
+  "status": "passed",
+  "checks": [
+    "uncommitted rows hidden, own writes visible, read-only snapshot stable across concurrent commit",
+    "conflicting transaction fails without losing or overwriting committed rows",
+    "read-only write rejection, rollback and disconnect discard uncommitted writes",
+    "concurrent read-lock snapshots see complete old or complete new multi-table generations",
+    "mTLS certificate identity, scoped table/column/WHERE/order/derived/UNION grants, writer scope, metadata restriction and impersonation rejection"
+  ],
+  "started_utc": "2026-12-17T07:43:13.434099+00:00",
+  "binary": "hive-service.exe",
+  "isolated_service": {
+    "pid": 28824,
+    "port": 62182,
+    "tls": "mutual",
+    "certificate_authority": "ephemeral local test CA"
+  },
+  "concurrent_snapshot_reads": {
+    "clients": 8,
+    "reads": 96,
+    "old": 8,
+    "new": 88,
+    "partial": 0
+  },
+  "finished_utc": "2026-12-17T07:43:34.034906+00:00",
+  "binary_sha256": "98591d0e3a8cb90abe104e123d4542f32cea510745e8b4059383262e3cdbad09"
+}

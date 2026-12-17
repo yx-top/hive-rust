@@ -1,0 +1,46 @@
+{
+  "project": "Apache Hive",
+  "version": "4.2.1",
+  "checked_on": "2026-12-17",
+  "release_date": "2026-08-24",
+  "release_page": "https://hive.apache.org/general/downloads/",
+  "repository": "https://github.com/apache/hive",
+  "ref": "refs/tags/rel/release-4.2.1",
+  "tag_object": "96b425ef8b4497974671dcdc88c6e3ab196e56ef",
+  "commit": "5399e73aade192795d867ae6be9c6423068024f6",
+  "tag_api": "https://api.github.com/repos/apache/hive/git/tags/96b425ef8b4497974671dcdc88c6e3ab196e56ef",
+  "official_dependencies": {
+    "hadoop": "3.4.1",
+    "tez": "0.10.5"
+  },
+  "verification": {
+    "release_page": "read",
+    "tag_dereference": "read",
+    "source_hashes": "see sources.jsonl",
+    "release_signature": "not_verified",
+    "upstream_execution": "apache_hive_4_2_1_local_mr_server",
+    "upstream_test_suite": "partial_java_execution_incomplete",
+    "upstream_inventory": "upstream/inventory.json",
+    "upstream_drivers": "upstream/drivers.json",
+    "upstream_java": "upstream/java-execution.json",
+    "rust_qfile_probe": "upstream/fac19efd/files/summary.json",
+    "rust_qfile_fragments": "upstream/fac19efd/statements/summary.json",
+    "strict_historical_sql": "upstream/sql-comparison-strict-review.json",
+    "strict_rust_replay": "upstream/sql-comparison-final.json",
+    "negative_category_recheck": "upstream/negative-categories.json",
+    "sql_comparison": {"file":"sql-comparison.json","matching_values_or_expected_errors":33,"type_differences":4},
+    "wire_interoperability": {
+      "hive_4_2_1_idl_python_clients_to_rust_hs2_and_hms": "passed",
+      "pyhive_0_7_0_to_rust_hs2": "passed",
+      "hmsclient_0_1_1_to_rust_hms": "passed",
+      "rust_to_apache_hive_servers": "not_run"
+    },
+    "data_interoperability": {
+      "read_hive_repository_fixtures": ["kv1.txt", "part.orc", "part.parquet"],
+      "pyarrow_19_0_1_bidirectional_orc_and_parquet": "passed",
+      "hadoop_rust_webhdfs_textfile_orc_parquet": "passed",
+      "apache_hive_runtime_bidirectional": "cross-files.json"
+    },
+    "performance_comparison": "perf-1000000.json"
+  }
+}

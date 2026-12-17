@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "real_kdc_issued_four_private_user_tickets",
+      "status": "passed",
+      "seconds": 0.0002
+    },
+    {
+      "name": "password_mechanism_rejected",
+      "status": "passed",
+      "seconds": 0.0021
+    },
+    {
+      "name": "oversized_negotiation_token_rejected",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "name": "missing_ticket_cache_cannot_use_ambient_credentials",
+      "status": "passed",
+      "seconds": 0.0017
+    },
+    {
+      "name": "valid_but_unmapped_principal_rejected",
+      "status": "passed",
+      "seconds": 0.0153
+    },
+    {
+      "name": "wrong_service_ticket_rejected",
+      "status": "passed",
+      "seconds": 0.0048
+    },
+    {
+      "name": "privacy_downgrade_1_rejected",
+      "status": "passed",
+      "seconds": 0.0047
+    },
+    {
+      "name": "privacy_downgrade_2_rejected",
+      "status": "passed",
+      "seconds": 0.0029
+    },
+    {
+      "name": "authorization_identity_spoof_rejected",
+      "status": "passed",
+      "seconds": 0.0036
+    },
+    {
+      "name": "integrity_only_data_frame_rejected",
+      "status": "passed",
+      "seconds": 0.0175
+    },
+    {
+      "name": "replayed_encrypted_data_frame_rejected",
+      "status": "passed",
+      "seconds": 0.0137
+    },
+    {
+      "name": "admin_create_insert_through_real_kerberos",
+      "status": "passed",
+      "seconds": 0.2168
+    },
+    {
+      "name": "writer_insert_through_real_kerberos",
+      "status": "passed",
+      "seconds": 0.1495
+    },
+    {
+      "name": "reader_query_through_real_kerberos",
+      "status": "passed",
+      "seconds": 0.0047
+    },
+    {
+      "name": "reader_insert_denied",
+      "status": "passed",
+      "seconds": 0.0008
+    },
+    {
+      "name": "writer_ddl_denied",
+      "status": "passed",
+      "seconds": 0.0009
+    },
+    {
+      "name": "hs2_username_cannot_override_kerberos_identity",
+      "status": "passed",
+      "seconds": 0.0198
+    },
+    {
+      "name": "hms_metadata_over_real_kerberos",
+      "status": "passed",
+      "seconds": 0.0013
+    },
+    {
+      "name": "hms_reader_write_denied",
+      "status": "passed",
+      "seconds": 0.0018
+    },
+    {
+      "name": "hms_admin_write",
+      "status": "passed",
+      "seconds": 0.0176
+    },
+    {
+      "name": "hms_admin_write_visible_to_reader",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "name": "denied_writes_left_rows_intact",
+      "status": "passed",
+      "seconds": 0.0037
+    },
+    {
+      "name": "kerberos_identity_preserved_and_sql_not_logged",
+      "status": "passed",
+      "seconds": 0.0016
+    }
+  ],
+  "network": "loopback_only",
+  "real_kdc": true,
+  "system_configuration_modified": false,
+  "real_user_credentials_used": false,
+  "kdc": {
+    "implementation": "MIT Kerberos",
+    "realm": "HIVETEST-744C0D2F9A.INVALID",
+    "listeners": [
+      {
+        "protocol": "tcp",
+        "address": "127.0.0.1",
+        "port": 36737
+      },
+      {
+        "protocol": "udp",
+        "address": "127.0.0.1",
+        "port": 36737
+      }
+    ],
+    "real_user_credentials_used": false,
+    "dns_discovery": false
+  },
+  "binary_sha256": "7c94f0263ad6e41f86f174dc89c6804e530a5585944ba1e61c93320aeddb9c0e",
+  "rfc4752_security_layer": "privacy (auth-conf), downgrade rejected",
+  "backend_identity": "distinct per-principal mTLS client certificates; native reader/writer/admin policy"
+}

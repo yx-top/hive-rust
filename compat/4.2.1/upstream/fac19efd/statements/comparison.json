@@ -1,0 +1,22 @@
+{
+  "check": "probe_regressions",
+  "mode": "statements",
+  "cli_sha256": "7ca68fdb0e481b601f5f9da82ac63799992d8a53599f00b15610080dcc22783e",
+  "cases_checked": 11968,
+  "outcomes": {
+    "positive_execution_error": 11596,
+    "stdout_match": 259,
+    "stdout_difference": 113
+  },
+  "compatibility_certified": false,
+  "baseline_cli_sha256": "4a1a13521594bb98de35ac605d4c69679aae6185982a2f19cef2e8d28be12e2f",
+  "regressions": [],
+  "new_stdout_matches": [
+    [
+      "ql/src/test/queries/clientpositive/decimal_precision2.q",
+      8,
+      "positive_execution_error",
+      "stdout_match"
+    ]
+  ]
+}

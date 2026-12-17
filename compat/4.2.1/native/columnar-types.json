@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "pyarrow": "25.0.1",
+  "formats": [
+    {
+      "format": "orc",
+      "files": 1,
+      "rows": 3,
+      "schema": "id: int32\nd: decimal128(38, 4)\nday: date32[day]\nstamp: timestamp[ns]\na: list<item: struct<x: int32>>\n  child 0, item: struct<x: int32>\n      child 0, x: int32\nm: map<string, list<item: int32>>\n  child 0, entries: struct<key: string not null, value: list<item: int32>> not null\n      child 0, key: string not null\n      child 1, value: list<item: int32>\n          child 0, item: int32\nn: struct<x: int32>\n  child 0, x: int32",
+      "status": "passed"
+    },
+    {
+      "format": "parquet",
+      "files": 1,
+      "rows": 3,
+      "schema": "id: int32\nd: decimal128(38, 4)\nday: date32[day]\nstamp: timestamp[ns]\na: list<item: struct<x: int32>>\n  child 0, item: struct<x: int32>\n      child 0, x: int32\nm: map<string, list<item: int32> ('m')>\n  child 0, m: struct<key: string not null, value: list<item: int32>> not null\n      child 0, key: string not null\n      child 1, value: list<item: int32>\n          child 0, item: int32\nn: struct<x: int32>\n  child 0, x: int32",
+      "status": "passed"
+    }
+  ]
+}

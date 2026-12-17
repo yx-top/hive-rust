@@ -1,0 +1,1708 @@
+{
+  "classification": {
+    "configuration_candidate": "Known XML/properties/conf/cfg/ini/YAML/JSON/qv/template extensions OR any conf/config/configs ancestor",
+    "java_test_source_candidate": "Java in any test/tests/testsrc ancestor OR basename Test*.java, *Test.java, *Tests.java, *TestCase.java, *IT.java; a superset, not runnable-test discovery",
+    "maven_pom": "Every pom.xml, including fixture poms; not automatically an active Maven module",
+    "module_grouping": "Top-level directory and nearest ancestor pom.xml; profile module declarations are recorded without evaluating Maven profiles",
+    "query_expected_output": "Basenames matching .q.out with optional dot/underscore/hyphen suffix",
+    "query_expected_output_variant": "Other .q. variants ending .out with optional suffix, including .q.disabled.out",
+    "query_q": "Every basename ending .q, in every module/directory",
+    "query_variant": "Other basenames containing .q. (includes auxiliary/disabled variants)"
+  },
+  "counting_note": "Counts are files or source candidates, not test cases. Categories overlap; helpers, fixtures, disabled variants and profile-specific modules may be included.",
+  "declared_module_paths": [
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "accumulo-handler",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "beeline",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "classification",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "cli",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "common",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "contrib",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "druid-handler",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "hbase-handler",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "hcatalog",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "hcatalog/pom.xml"
+      ],
+      "path": "hcatalog/core",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "hcatalog/pom.xml"
+      ],
+      "path": "hcatalog/hcatalog-pig-adapter",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "hcatalog/pom.xml"
+      ],
+      "path": "hcatalog/server-extensions",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "hcatalog/pom.xml"
+      ],
+      "path": "hcatalog/webhcat/java-client",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "hcatalog/pom.xml"
+      ],
+      "path": "hcatalog/webhcat/svr",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "hplsql",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "iceberg",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "iceberg/pom.xml"
+      ],
+      "path": "iceberg/iceberg-catalog",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "iceberg/pom.xml"
+      ],
+      "path": "iceberg/iceberg-handler",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "iceberg/pom.xml"
+      ],
+      "path": "iceberg/iceberg-shading",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "iceberg/pom.xml"
+      ],
+      "path": "iceberg/patched-iceberg-api",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "iceberg/pom.xml"
+      ],
+      "path": "iceberg/patched-iceberg-core",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "itests",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/custom-serde",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/custom-udfs",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/custom-udfs/pom.xml"
+      ],
+      "path": "itests/custom-udfs/udf-classloader-udf1",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/custom-udfs/pom.xml"
+      ],
+      "path": "itests/custom-udfs/udf-classloader-udf2",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/custom-udfs/pom.xml"
+      ],
+      "path": "itests/custom-udfs/udf-classloader-util",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/custom-udfs/pom.xml"
+      ],
+      "path": "itests/custom-udfs/udf-vectorized-badexample",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/hcatalog-unit",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/hive-blobstore",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/hive-iceberg",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/hive-jmh",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/hive-minikdc",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/hive-unit",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/hive-unit-hadoop2",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/qtest",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/qtest-accumulo",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/qtest-druid",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/qtest-iceberg",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/qtest-kudu",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/test-jdbc",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/test-serde",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "itests/pom.xml"
+      ],
+      "path": "itests/util",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "jdbc",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "jdbc-handler",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "kafka-handler",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "kudu-handler",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "llap-client",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "llap-common",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "llap-ext-client",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "llap-server",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "llap-tez",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "metastore",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "packaging",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "parser",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "ql",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "serde",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "service",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "service-rpc",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "shims",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "shims/pom.xml"
+      ],
+      "path": "shims/0.23",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "shims/pom.xml"
+      ],
+      "path": "shims/aggregator",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "shims/pom.xml"
+      ],
+      "path": "shims/common",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "standalone-metastore",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "standalone-metastore/pom.xml"
+      ],
+      "path": "standalone-metastore/metastore-client",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "standalone-metastore/pom.xml"
+      ],
+      "path": "standalone-metastore/metastore-common",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "standalone-metastore/pom.xml"
+      ],
+      "path": "standalone-metastore/metastore-rest-catalog",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "standalone-metastore/pom.xml"
+      ],
+      "path": "standalone-metastore/metastore-server",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "standalone-metastore/pom.xml"
+      ],
+      "path": "standalone-metastore/metastore-tools",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "standalone-metastore/metastore-tools/pom.xml"
+      ],
+      "path": "standalone-metastore/metastore-tools/metastore-benchmarks",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "standalone-metastore/metastore-tools/pom.xml"
+      ],
+      "path": "standalone-metastore/metastore-tools/tools-common",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "standalone-metastore/pom.xml"
+      ],
+      "path": "standalone-metastore/packaging",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "storage-api",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "streaming",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "testutils",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "udf",
+      "pom_present": true
+    },
+    {
+      "declared_by": [
+        "pom.xml"
+      ],
+      "path": "vector-code-gen",
+      "pom_present": true
+    }
+  ],
+  "details": {
+    "ordering": "archive-relative POSIX path",
+    "path": "target/upstream/inventory.jsonl",
+    "records": 24279,
+    "sha256": "ab245e7447873b6e10bc72489fd2808bb9c7a09f228228af114282f1fbcb822a"
+  },
+  "nearest_pom_groups": {
+    "accumulo-handler/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 733961,
+      "files": 105,
+      "java_source": 91,
+      "java_test_name_candidate": 28,
+      "java_test_source_candidate": 30,
+      "java_test_tree_source": 30,
+      "maven_pom": 1,
+      "output_file_candidate": 6,
+      "query_expected_output": 6,
+      "query_q": 7
+    },
+    "beeline/pom.xml": {
+      "configuration_candidate": 13,
+      "file_bytes": 462594,
+      "files": 83,
+      "java_source": 68,
+      "java_test_name_candidate": 18,
+      "java_test_source_candidate": 19,
+      "java_test_tree_source": 19,
+      "maven_pom": 1
+    },
+    "classification/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 5234,
+      "files": 3,
+      "java_source": 2,
+      "maven_pom": 1
+    },
+    "cli/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 86259,
+      "files": 9,
+      "java_source": 8,
+      "java_test_name_candidate": 4,
+      "java_test_source_candidate": 4,
+      "java_test_tree_source": 4,
+      "maven_pom": 1
+    },
+    "common/pom.xml": {
+      "configuration_candidate": 25,
+      "file_bytes": 1757417,
+      "files": 172,
+      "java_source": 166,
+      "java_test_name_candidate": 38,
+      "java_test_source_candidate": 42,
+      "java_test_tree_source": 42,
+      "maven_pom": 1
+    },
+    "contrib/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 388088,
+      "files": 112,
+      "java_source": 43,
+      "java_test_name_candidate": 3,
+      "java_test_source_candidate": 3,
+      "java_test_tree_source": 3,
+      "maven_pom": 1,
+      "output_file_candidate": 31,
+      "query_expected_output": 31,
+      "query_q": 31
+    },
+    "druid-handler/pom.xml": {
+      "configuration_candidate": 3,
+      "file_bytes": 427775,
+      "files": 55,
+      "java_source": 53,
+      "java_test_name_candidate": 5,
+      "java_test_source_candidate": 12,
+      "java_test_tree_source": 12,
+      "maven_pom": 1
+    },
+    "hbase-handler/pom.xml": {
+      "configuration_candidate": 2,
+      "file_bytes": 869252,
+      "files": 130,
+      "java_source": 54,
+      "java_test_name_candidate": 7,
+      "java_test_source_candidate": 20,
+      "java_test_tree_source": 20,
+      "maven_pom": 1,
+      "output_file_candidate": 36,
+      "query_expected_output": 36,
+      "query_q": 36
+    },
+    "hcatalog/core/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 796591,
+      "files": 118,
+      "java_source": 117,
+      "java_test_name_candidate": 33,
+      "java_test_source_candidate": 39,
+      "java_test_tree_source": 39,
+      "maven_pom": 1
+    },
+    "hcatalog/hcatalog-pig-adapter/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 274394,
+      "files": 32,
+      "java_source": 31,
+      "java_test_name_candidate": 23,
+      "java_test_source_candidate": 26,
+      "java_test_tree_source": 26,
+      "maven_pom": 1
+    },
+    "hcatalog/pom.xml": {
+      "configuration_candidate": 42,
+      "file_bytes": 1172910,
+      "files": 147,
+      "java_source": 25,
+      "java_test_source_candidate": 24,
+      "java_test_tree_source": 24,
+      "maven_pom": 1
+    },
+    "hcatalog/server-extensions/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 167955,
+      "files": 31,
+      "java_source": 30,
+      "maven_pom": 1
+    },
+    "hcatalog/webhcat/java-client/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 357586,
+      "files": 45,
+      "java_source": 44,
+      "java_test_name_candidate": 5,
+      "java_test_source_candidate": 7,
+      "java_test_tree_source": 7,
+      "maven_pom": 1
+    },
+    "hcatalog/webhcat/svr/pom.xml": {
+      "configuration_candidate": 3,
+      "file_bytes": 540508,
+      "files": 94,
+      "java_source": 84,
+      "java_test_name_candidate": 9,
+      "java_test_source_candidate": 14,
+      "java_test_tree_source": 14,
+      "maven_pom": 1
+    },
+    "hplsql/pom.xml": {
+      "configuration_candidate": 2,
+      "file_bytes": 611137,
+      "files": 355,
+      "java_source": 74,
+      "java_test_name_candidate": 6,
+      "java_test_source_candidate": 6,
+      "java_test_tree_source": 6,
+      "maven_pom": 1,
+      "output_file_candidate": 140
+    },
+    "iceberg/iceberg-catalog/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 488649,
+      "files": 42,
+      "java_source": 41,
+      "java_test_name_candidate": 18,
+      "java_test_source_candidate": 22,
+      "java_test_tree_source": 22,
+      "maven_pom": 1
+    },
+    "iceberg/iceberg-handler/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 6309374,
+      "files": 508,
+      "java_source": 171,
+      "java_test_name_candidate": 57,
+      "java_test_source_candidate": 68,
+      "java_test_tree_source": 68,
+      "maven_pom": 1,
+      "output_file_candidate": 170,
+      "query_expected_output": 170,
+      "query_q": 166
+    },
+    "iceberg/iceberg-shading/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 6004,
+      "files": 1,
+      "maven_pom": 1
+    },
+    "iceberg/patched-iceberg-api/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 11248,
+      "files": 2,
+      "java_source": 1,
+      "maven_pom": 1
+    },
+    "iceberg/patched-iceberg-core/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 77641,
+      "files": 7,
+      "java_source": 6,
+      "maven_pom": 1
+    },
+    "iceberg/pom.xml": {
+      "configuration_candidate": 3,
+      "file_bytes": 50028,
+      "files": 3,
+      "maven_pom": 1
+    },
+    "itests/custom-serde/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 33399,
+      "files": 12,
+      "java_source": 10,
+      "maven_pom": 1
+    },
+    "itests/custom-udfs/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 1748,
+      "files": 1,
+      "maven_pom": 1
+    },
+    "itests/custom-udfs/udf-classloader-udf1/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 4139,
+      "files": 2,
+      "java_source": 1,
+      "maven_pom": 1
+    },
+    "itests/custom-udfs/udf-classloader-udf2/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 4174,
+      "files": 2,
+      "java_source": 1,
+      "maven_pom": 1
+    },
+    "itests/custom-udfs/udf-classloader-util/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 2255,
+      "files": 2,
+      "java_source": 1,
+      "maven_pom": 1
+    },
+    "itests/custom-udfs/udf-vectorized-badexample/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 6087,
+      "files": 3,
+      "java_source": 2,
+      "maven_pom": 1
+    },
+    "itests/hcatalog-unit/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 185155,
+      "files": 12,
+      "java_source": 11,
+      "java_test_name_candidate": 9,
+      "java_test_source_candidate": 11,
+      "java_test_tree_source": 11,
+      "maven_pom": 1
+    },
+    "itests/hive-blobstore/pom.xml": {
+      "configuration_candidate": 5,
+      "file_bytes": 715136,
+      "files": 126,
+      "java_source": 2,
+      "java_test_name_candidate": 2,
+      "java_test_source_candidate": 2,
+      "java_test_tree_source": 2,
+      "maven_pom": 1,
+      "output_file_candidate": 59,
+      "query_expected_output": 59,
+      "query_q": 59
+    },
+    "itests/hive-iceberg/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 19215,
+      "files": 4,
+      "java_source": 3,
+      "java_test_name_candidate": 3,
+      "java_test_source_candidate": 3,
+      "java_test_tree_source": 3,
+      "maven_pom": 1
+    },
+    "itests/hive-jmh/pom.xml": {
+      "configuration_candidate": 3,
+      "file_bytes": 212390,
+      "files": 39,
+      "java_source": 35,
+      "maven_pom": 1
+    },
+    "itests/hive-minikdc/pom.xml": {
+      "configuration_candidate": 6,
+      "file_bytes": 153676,
+      "files": 32,
+      "java_source": 26,
+      "java_test_name_candidate": 25,
+      "java_test_source_candidate": 26,
+      "java_test_tree_source": 26,
+      "maven_pom": 1
+    },
+    "itests/hive-unit-hadoop2/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 49154,
+      "files": 5,
+      "java_source": 4,
+      "java_test_name_candidate": 4,
+      "java_test_source_candidate": 4,
+      "java_test_tree_source": 4,
+      "maven_pom": 1
+    },
+    "itests/hive-unit/pom.xml": {
+      "configuration_candidate": 6,
+      "file_bytes": 3663445,
+      "files": 233,
+      "java_source": 224,
+      "java_test_name_candidate": 195,
+      "java_test_source_candidate": 222,
+      "java_test_tree_source": 222,
+      "maven_pom": 1
+    },
+    "itests/pom.xml": {
+      "configuration_candidate": 2,
+      "file_bytes": 35769,
+      "files": 5,
+      "maven_pom": 1
+    },
+    "itests/qtest-accumulo/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 21733,
+      "files": 3,
+      "java_source": 2,
+      "java_test_name_candidate": 2,
+      "java_test_source_candidate": 2,
+      "java_test_tree_source": 2,
+      "maven_pom": 1
+    },
+    "itests/qtest-druid/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 78958,
+      "files": 6,
+      "java_source": 5,
+      "maven_pom": 1
+    },
+    "itests/qtest-iceberg/pom.xml": {
+      "configuration_candidate": 2,
+      "file_bytes": 52979,
+      "files": 9,
+      "java_source": 7,
+      "java_test_name_candidate": 6,
+      "java_test_source_candidate": 7,
+      "java_test_tree_source": 7,
+      "maven_pom": 1
+    },
+    "itests/qtest-kudu/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 18775,
+      "files": 4,
+      "java_source": 3,
+      "java_test_name_candidate": 2,
+      "java_test_source_candidate": 3,
+      "java_test_tree_source": 3,
+      "maven_pom": 1
+    },
+    "itests/qtest/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 74586,
+      "files": 26,
+      "java_source": 25,
+      "java_test_name_candidate": 22,
+      "java_test_source_candidate": 25,
+      "java_test_tree_source": 25,
+      "maven_pom": 1
+    },
+    "itests/test-jdbc/pom.xml": {
+      "configuration_candidate": 3,
+      "file_bytes": 27494,
+      "files": 8,
+      "java_source": 4,
+      "java_test_name_candidate": 1,
+      "java_test_source_candidate": 4,
+      "java_test_tree_source": 4,
+      "maven_pom": 1
+    },
+    "itests/test-serde/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 11668,
+      "files": 3,
+      "java_source": 2,
+      "java_test_name_candidate": 1,
+      "java_test_source_candidate": 1,
+      "maven_pom": 1
+    },
+    "itests/util/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 524913,
+      "files": 120,
+      "java_source": 119,
+      "java_test_name_candidate": 7,
+      "java_test_source_candidate": 10,
+      "java_test_tree_source": 6,
+      "maven_pom": 1
+    },
+    "jdbc-handler/pom.xml": {
+      "configuration_candidate": 9,
+      "file_bytes": 154445,
+      "files": 41,
+      "java_source": 37,
+      "java_test_name_candidate": 3,
+      "java_test_source_candidate": 3,
+      "java_test_tree_source": 3,
+      "maven_pom": 1
+    },
+    "jdbc/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 492531,
+      "files": 48,
+      "java_source": 46,
+      "java_test_name_candidate": 8,
+      "java_test_source_candidate": 8,
+      "java_test_tree_source": 8,
+      "maven_pom": 1
+    },
+    "kafka-handler/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 334067,
+      "files": 38,
+      "java_source": 35,
+      "java_test_name_candidate": 12,
+      "java_test_source_candidate": 14,
+      "java_test_tree_source": 14,
+      "maven_pom": 1
+    },
+    "kudu-handler/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 192326,
+      "files": 21,
+      "java_source": 14,
+      "java_test_name_candidate": 4,
+      "java_test_source_candidate": 6,
+      "java_test_tree_source": 6,
+      "maven_pom": 1,
+      "output_file_candidate": 3,
+      "query_expected_output": 3,
+      "query_q": 3
+    },
+    "llap-client/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 240427,
+      "files": 34,
+      "java_source": 33,
+      "java_test_name_candidate": 3,
+      "java_test_source_candidate": 3,
+      "java_test_tree_source": 3,
+      "maven_pom": 1
+    },
+    "llap-common/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 250162,
+      "files": 51,
+      "java_source": 47,
+      "java_test_name_candidate": 6,
+      "java_test_source_candidate": 7,
+      "java_test_tree_source": 7,
+      "maven_pom": 1
+    },
+    "llap-ext-client/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 37329,
+      "files": 4,
+      "java_source": 3,
+      "maven_pom": 1
+    },
+    "llap-server/pom.xml": {
+      "configuration_candidate": 9,
+      "file_bytes": 2264012,
+      "files": 216,
+      "java_source": 183,
+      "java_test_name_candidate": 36,
+      "java_test_source_candidate": 41,
+      "java_test_tree_source": 41,
+      "maven_pom": 1
+    },
+    "llap-tez/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 407728,
+      "files": 25,
+      "java_source": 23,
+      "java_test_name_candidate": 4,
+      "java_test_source_candidate": 4,
+      "java_test_tree_source": 4,
+      "maven_pom": 1
+    },
+    "metastore/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 55242,
+      "files": 8,
+      "java_source": 6,
+      "java_test_name_candidate": 1,
+      "java_test_source_candidate": 1,
+      "java_test_tree_source": 1,
+      "maven_pom": 1
+    },
+    "packaging/pom.xml": {
+      "configuration_candidate": 14,
+      "file_bytes": 139318,
+      "files": 28,
+      "maven_pom": 1
+    },
+    "parser/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 457317,
+      "files": 47,
+      "java_source": 32,
+      "java_test_name_candidate": 19,
+      "java_test_source_candidate": 20,
+      "java_test_tree_source": 20,
+      "maven_pom": 1
+    },
+    "pom.xml": {
+      "configuration_candidate": 44,
+      "file_bytes": 51251539,
+      "files": 687,
+      "maven_pom": 1
+    },
+    "ql/pom.xml": {
+      "configuration_candidate": 30,
+      "file_bytes": 174414210,
+      "files": 14084,
+      "java_source": 3973,
+      "java_test_name_candidate": 565,
+      "java_test_source_candidate": 640,
+      "java_test_tree_source": 638,
+      "maven_pom": 1,
+      "output_file_candidate": 4963,
+      "query_expected_output": 4962,
+      "query_expected_output_variant": 1,
+      "query_q": 4928,
+      "query_variant": 2
+    },
+    "serde/pom.xml": {
+      "configuration_candidate": 8,
+      "file_bytes": 3193694,
+      "files": 515,
+      "java_source": 459,
+      "java_test_name_candidate": 60,
+      "java_test_source_candidate": 80,
+      "java_test_tree_source": 80,
+      "maven_pom": 1
+    },
+    "service-rpc/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 4486833,
+      "files": 263,
+      "java_source": 97,
+      "maven_pom": 1
+    },
+    "service/pom.xml": {
+      "configuration_candidate": 2,
+      "file_bytes": 2225035,
+      "files": 285,
+      "java_source": 203,
+      "java_test_name_candidate": 46,
+      "java_test_source_candidate": 50,
+      "java_test_tree_source": 50,
+      "maven_pom": 1
+    },
+    "shims/0.23/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 93493,
+      "files": 4,
+      "java_source": 3,
+      "java_test_name_candidate": 1,
+      "java_test_source_candidate": 1,
+      "java_test_tree_source": 1,
+      "maven_pom": 1
+    },
+    "shims/aggregator/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 1712,
+      "files": 1,
+      "maven_pom": 1
+    },
+    "shims/common/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 114707,
+      "files": 19,
+      "java_source": 18,
+      "java_test_name_candidate": 2,
+      "java_test_source_candidate": 2,
+      "java_test_tree_source": 2,
+      "maven_pom": 1
+    },
+    "shims/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 1315,
+      "files": 1,
+      "maven_pom": 1
+    },
+    "standalone-metastore/metastore-client/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 538599,
+      "files": 15,
+      "java_source": 14,
+      "java_test_name_candidate": 2,
+      "java_test_source_candidate": 2,
+      "java_test_tree_source": 2,
+      "maven_pom": 1
+    },
+    "standalone-metastore/metastore-common/pom.xml": {
+      "configuration_candidate": 10,
+      "file_bytes": 38513480,
+      "files": 1465,
+      "java_source": 507,
+      "java_test_name_candidate": 14,
+      "java_test_source_candidate": 18,
+      "java_test_tree_source": 18,
+      "maven_pom": 1
+    },
+    "standalone-metastore/metastore-rest-catalog/pom.xml": {
+      "configuration_candidate": 5,
+      "file_bytes": 106773,
+      "files": 26,
+      "java_source": 21,
+      "java_test_name_candidate": 12,
+      "java_test_source_candidate": 17,
+      "java_test_tree_source": 17,
+      "maven_pom": 1
+    },
+    "standalone-metastore/metastore-server/pom.xml": {
+      "configuration_candidate": 12,
+      "file_bytes": 10663638,
+      "files": 984,
+      "java_source": 814,
+      "java_test_name_candidate": 190,
+      "java_test_source_candidate": 227,
+      "java_test_tree_source": 226,
+      "maven_pom": 1
+    },
+    "standalone-metastore/metastore-tools/metastore-benchmarks/pom.xml": {
+      "configuration_candidate": 3,
+      "file_bytes": 79764,
+      "files": 10,
+      "java_source": 6,
+      "maven_pom": 1
+    },
+    "standalone-metastore/metastore-tools/pom.xml": {
+      "configuration_candidate": 2,
+      "file_bytes": 6073,
+      "files": 2,
+      "maven_pom": 1
+    },
+    "standalone-metastore/metastore-tools/tools-common/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 73422,
+      "files": 8,
+      "java_source": 7,
+      "java_test_name_candidate": 2,
+      "java_test_source_candidate": 2,
+      "java_test_tree_source": 2,
+      "maven_pom": 1
+    },
+    "standalone-metastore/packaging/pom.xml": {
+      "configuration_candidate": 7,
+      "file_bytes": 58708,
+      "files": 12,
+      "maven_pom": 1
+    },
+    "standalone-metastore/pom.xml": {
+      "configuration_candidate": 4,
+      "file_bytes": 61906,
+      "files": 10,
+      "maven_pom": 1
+    },
+    "storage-api/pom.xml": {
+      "configuration_candidate": 5,
+      "file_bytes": 1204844,
+      "files": 110,
+      "java_source": 101,
+      "java_test_name_candidate": 24,
+      "java_test_source_candidate": 26,
+      "java_test_tree_source": 26,
+      "maven_pom": 1
+    },
+    "streaming/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 315620,
+      "files": 28,
+      "java_source": 26,
+      "java_test_name_candidate": 2,
+      "java_test_source_candidate": 2,
+      "java_test_tree_source": 2,
+      "maven_pom": 1
+    },
+    "testutils/pom.xml": {
+      "configuration_candidate": 2,
+      "file_bytes": 102117,
+      "files": 24,
+      "java_source": 4,
+      "java_test_name_candidate": 1,
+      "java_test_source_candidate": 1,
+      "java_test_tree_source": 1,
+      "maven_pom": 1
+    },
+    "udf/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 46573,
+      "files": 14,
+      "java_source": 13,
+      "maven_pom": 1
+    },
+    "vector-code-gen/pom.xml": {
+      "configuration_candidate": 1,
+      "file_bytes": 240861,
+      "files": 3,
+      "java_source": 2,
+      "maven_pom": 1
+    }
+  },
+  "rerun": "python tools/upstream-inventory.py --archive target/upstream/hive.tar.gz",
+  "schema_version": 1,
+  "scope": "Every archive entry; all regular-file bytes hashed. No tests are executed.",
+  "source": {
+    "archive_bytes": 94983581,
+    "archive_root": "hive-5399e73aade192795d867ae6be9c6423068024f6",
+    "archive_sha256": "7cb48ffc2f6d664e2956e7cad147512b172050890f0b1f9c908cc8ed7bc4654b",
+    "release_baseline": "4.2.1",
+    "repository": "apache/hive",
+    "revision": "5399e73aade192795d867ae6be9c6423068024f6"
+  },
+  "top_level_groups": {
+    "(root)": {
+      "configuration_candidate": 2,
+      "file_bytes": 158492,
+      "files": 13,
+      "maven_pom": 1
+    },
+    ".github": {
+      "configuration_candidate": 3,
+      "file_bytes": 10562,
+      "files": 4
+    },
+    ".mvn": {
+      "configuration_candidate": 2,
+      "file_bytes": 3081,
+      "files": 2
+    },
+    "accumulo-handler": {
+      "configuration_candidate": 1,
+      "file_bytes": 733961,
+      "files": 105,
+      "java_source": 91,
+      "java_test_name_candidate": 28,
+      "java_test_source_candidate": 30,
+      "java_test_tree_source": 30,
+      "maven_pom": 1,
+      "output_file_candidate": 6,
+      "query_expected_output": 6,
+      "query_q": 7
+    },
+    "beeline": {
+      "configuration_candidate": 13,
+      "file_bytes": 462594,
+      "files": 83,
+      "java_source": 68,
+      "java_test_name_candidate": 18,
+      "java_test_source_candidate": 19,
+      "java_test_tree_source": 19,
+      "maven_pom": 1
+    },
+    "bin": {
+      "file_bytes": 67891,
+      "files": 33
+    },
+    "checkstyle": {
+      "configuration_candidate": 2,
+      "file_bytes": 11647,
+      "files": 4
+    },
+    "classification": {
+      "configuration_candidate": 1,
+      "file_bytes": 5234,
+      "files": 3,
+      "java_source": 2,
+      "maven_pom": 1
+    },
+    "cli": {
+      "configuration_candidate": 1,
+      "file_bytes": 86259,
+      "files": 9,
+      "java_source": 8,
+      "java_test_name_candidate": 4,
+      "java_test_source_candidate": 4,
+      "java_test_tree_source": 4,
+      "maven_pom": 1
+    },
+    "common": {
+      "configuration_candidate": 25,
+      "file_bytes": 1757417,
+      "files": 172,
+      "java_source": 166,
+      "java_test_name_candidate": 38,
+      "java_test_source_candidate": 42,
+      "java_test_tree_source": 42,
+      "maven_pom": 1
+    },
+    "conf": {
+      "configuration_candidate": 4,
+      "file_bytes": 7825,
+      "files": 4
+    },
+    "contrib": {
+      "configuration_candidate": 1,
+      "file_bytes": 388088,
+      "files": 112,
+      "java_source": 43,
+      "java_test_name_candidate": 3,
+      "java_test_source_candidate": 3,
+      "java_test_tree_source": 3,
+      "maven_pom": 1,
+      "output_file_candidate": 31,
+      "query_expected_output": 31,
+      "query_q": 31
+    },
+    "data": {
+      "configuration_candidate": 29,
+      "file_bytes": 50944350,
+      "files": 619
+    },
+    "dev-support": {
+      "configuration_candidate": 1,
+      "file_bytes": 45829,
+      "files": 6
+    },
+    "druid-handler": {
+      "configuration_candidate": 3,
+      "file_bytes": 427775,
+      "files": 55,
+      "java_source": 53,
+      "java_test_name_candidate": 5,
+      "java_test_source_candidate": 12,
+      "java_test_tree_source": 12,
+      "maven_pom": 1
+    },
+    "hbase-handler": {
+      "configuration_candidate": 2,
+      "file_bytes": 869252,
+      "files": 130,
+      "java_source": 54,
+      "java_test_name_candidate": 7,
+      "java_test_source_candidate": 20,
+      "java_test_tree_source": 20,
+      "maven_pom": 1,
+      "output_file_candidate": 36,
+      "query_expected_output": 36,
+      "query_q": 36
+    },
+    "hcatalog": {
+      "configuration_candidate": 49,
+      "file_bytes": 3309944,
+      "files": 467,
+      "java_source": 331,
+      "java_test_name_candidate": 70,
+      "java_test_source_candidate": 110,
+      "java_test_tree_source": 110,
+      "maven_pom": 6
+    },
+    "hplsql": {
+      "configuration_candidate": 2,
+      "file_bytes": 611137,
+      "files": 355,
+      "java_source": 74,
+      "java_test_name_candidate": 6,
+      "java_test_source_candidate": 6,
+      "java_test_tree_source": 6,
+      "maven_pom": 1,
+      "output_file_candidate": 140
+    },
+    "iceberg": {
+      "configuration_candidate": 8,
+      "file_bytes": 6942944,
+      "files": 563,
+      "java_source": 219,
+      "java_test_name_candidate": 75,
+      "java_test_source_candidate": 90,
+      "java_test_tree_source": 90,
+      "maven_pom": 6,
+      "output_file_candidate": 170,
+      "query_expected_output": 170,
+      "query_q": 166
+    },
+    "itests": {
+      "configuration_candidate": 42,
+      "file_bytes": 5896848,
+      "files": 657,
+      "java_source": 487,
+      "java_test_name_candidate": 279,
+      "java_test_source_candidate": 320,
+      "java_test_tree_source": 315,
+      "maven_pom": 22,
+      "output_file_candidate": 59,
+      "query_expected_output": 59,
+      "query_q": 59
+    },
+    "jdbc": {
+      "configuration_candidate": 1,
+      "file_bytes": 492531,
+      "files": 48,
+      "java_source": 46,
+      "java_test_name_candidate": 8,
+      "java_test_source_candidate": 8,
+      "java_test_tree_source": 8,
+      "maven_pom": 1
+    },
+    "jdbc-handler": {
+      "configuration_candidate": 9,
+      "file_bytes": 154445,
+      "files": 41,
+      "java_source": 37,
+      "java_test_name_candidate": 3,
+      "java_test_source_candidate": 3,
+      "java_test_tree_source": 3,
+      "maven_pom": 1
+    },
+    "kafka-handler": {
+      "configuration_candidate": 1,
+      "file_bytes": 334067,
+      "files": 38,
+      "java_source": 35,
+      "java_test_name_candidate": 12,
+      "java_test_source_candidate": 14,
+      "java_test_tree_source": 14,
+      "maven_pom": 1
+    },
+    "kudu-handler": {
+      "configuration_candidate": 1,
+      "file_bytes": 192326,
+      "files": 21,
+      "java_source": 14,
+      "java_test_name_candidate": 4,
+      "java_test_source_candidate": 6,
+      "java_test_tree_source": 6,
+      "maven_pom": 1,
+      "output_file_candidate": 3,
+      "query_expected_output": 3,
+      "query_q": 3
+    },
+    "lib": {
+      "file_bytes": 226,
+      "files": 1
+    },
+    "llap-client": {
+      "configuration_candidate": 1,
+      "file_bytes": 240427,
+      "files": 34,
+      "java_source": 33,
+      "java_test_name_candidate": 3,
+      "java_test_source_candidate": 3,
+      "java_test_tree_source": 3,
+      "maven_pom": 1
+    },
+    "llap-common": {
+      "configuration_candidate": 1,
+      "file_bytes": 250162,
+      "files": 51,
+      "java_source": 47,
+      "java_test_name_candidate": 6,
+      "java_test_source_candidate": 7,
+      "java_test_tree_source": 7,
+      "maven_pom": 1
+    },
+    "llap-ext-client": {
+      "configuration_candidate": 1,
+      "file_bytes": 37329,
+      "files": 4,
+      "java_source": 3,
+      "maven_pom": 1
+    },
+    "llap-server": {
+      "configuration_candidate": 9,
+      "file_bytes": 2264012,
+      "files": 216,
+      "java_source": 183,
+      "java_test_name_candidate": 36,
+      "java_test_source_candidate": 41,
+      "java_test_tree_source": 41,
+      "maven_pom": 1
+    },
+    "llap-tez": {
+      "configuration_candidate": 1,
+      "file_bytes": 407728,
+      "files": 25,
+      "java_source": 23,
+      "java_test_name_candidate": 4,
+      "java_test_source_candidate": 4,
+      "java_test_tree_source": 4,
+      "maven_pom": 1
+    },
+    "metastore": {
+      "configuration_candidate": 1,
+      "file_bytes": 55242,
+      "files": 8,
+      "java_source": 6,
+      "java_test_name_candidate": 1,
+      "java_test_source_candidate": 1,
+      "java_test_tree_source": 1,
+      "maven_pom": 1
+    },
+    "packaging": {
+      "configuration_candidate": 14,
+      "file_bytes": 139318,
+      "files": 28,
+      "maven_pom": 1
+    },
+    "parser": {
+      "configuration_candidate": 1,
+      "file_bytes": 457317,
+      "files": 47,
+      "java_source": 32,
+      "java_test_name_candidate": 19,
+      "java_test_source_candidate": 20,
+      "java_test_tree_source": 20,
+      "maven_pom": 1
+    },
+    "ql": {
+      "configuration_candidate": 30,
+      "file_bytes": 174414210,
+      "files": 14084,
+      "java_source": 3973,
+      "java_test_name_candidate": 565,
+      "java_test_source_candidate": 640,
+      "java_test_tree_source": 638,
+      "maven_pom": 1,
+      "output_file_candidate": 4963,
+      "query_expected_output": 4962,
+      "query_expected_output_variant": 1,
+      "query_q": 4928,
+      "query_variant": 2
+    },
+    "serde": {
+      "configuration_candidate": 8,
+      "file_bytes": 3193694,
+      "files": 515,
+      "java_source": 459,
+      "java_test_name_candidate": 60,
+      "java_test_source_candidate": 80,
+      "java_test_tree_source": 80,
+      "maven_pom": 1
+    },
+    "service": {
+      "configuration_candidate": 2,
+      "file_bytes": 2225035,
+      "files": 285,
+      "java_source": 203,
+      "java_test_name_candidate": 46,
+      "java_test_source_candidate": 50,
+      "java_test_tree_source": 50,
+      "maven_pom": 1
+    },
+    "service-rpc": {
+      "configuration_candidate": 1,
+      "file_bytes": 4486833,
+      "files": 263,
+      "java_source": 97,
+      "maven_pom": 1
+    },
+    "shims": {
+      "configuration_candidate": 4,
+      "file_bytes": 211227,
+      "files": 25,
+      "java_source": 21,
+      "java_test_name_candidate": 3,
+      "java_test_source_candidate": 3,
+      "java_test_tree_source": 3,
+      "maven_pom": 4
+    },
+    "spotbugs": {
+      "configuration_candidate": 1,
+      "file_bytes": 1636,
+      "files": 1
+    },
+    "standalone-metastore": {
+      "configuration_candidate": 45,
+      "file_bytes": 50102363,
+      "files": 2532,
+      "java_source": 1369,
+      "java_test_name_candidate": 220,
+      "java_test_source_candidate": 266,
+      "java_test_tree_source": 265,
+      "maven_pom": 9
+    },
+    "storage-api": {
+      "configuration_candidate": 5,
+      "file_bytes": 1204844,
+      "files": 110,
+      "java_source": 101,
+      "java_test_name_candidate": 24,
+      "java_test_source_candidate": 26,
+      "java_test_tree_source": 26,
+      "maven_pom": 1
+    },
+    "streaming": {
+      "configuration_candidate": 1,
+      "file_bytes": 315620,
+      "files": 28,
+      "java_source": 26,
+      "java_test_name_candidate": 2,
+      "java_test_source_candidate": 2,
+      "java_test_tree_source": 2,
+      "maven_pom": 1
+    },
+    "testutils": {
+      "configuration_candidate": 2,
+      "file_bytes": 102117,
+      "files": 24,
+      "java_source": 4,
+      "java_test_name_candidate": 1,
+      "java_test_source_candidate": 1,
+      "java_test_tree_source": 1,
+      "maven_pom": 1
+    },
+    "udf": {
+      "configuration_candidate": 1,
+      "file_bytes": 46573,
+      "files": 14,
+      "java_source": 13,
+      "maven_pom": 1
+    },
+    "vector-code-gen": {
+      "configuration_candidate": 1,
+      "file_bytes": 240861,
+      "files": 3,
+      "java_source": 2,
+      "maven_pom": 1
+    }
+  },
+  "totals": {
+    "configuration_candidate": 333,
+    "directories": 2437,
+    "entries": 24279,
+    "file_bytes": 314311273,
+    "files": 21842,
+    "java_source": 8323,
+    "java_test_name_candidate": 1550,
+    "java_test_source_candidate": 1831,
+    "java_test_tree_source": 1823,
+    "maven_pom": 78,
+    "output_file_candidate": 5408,
+    "query_expected_output": 5267,
+    "query_expected_output_variant": 1,
+    "query_q": 5230,
+    "query_variant": 2
+  },
+  "unparseable_poms": [],
+  "verify": "python tools/upstream-inventory.py --archive target/upstream/hive.tar.gz --check"
+}

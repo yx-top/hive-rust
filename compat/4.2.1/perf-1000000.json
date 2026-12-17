@@ -1,0 +1,1124 @@
+{
+  "format_version": 1,
+  "status": "passed",
+  "target_hive_version": "4.2.1",
+  "mode": "paired_hs2",
+  "time_scope": "execute_and_fetch_all",
+  "started_utc": "2026-12-17T05:27:10.210584+00:00",
+  "rounds": 5,
+  "warmups": 1,
+  "statement_timeout_seconds": 120.0,
+  "reference_setup": "Apache Hive 4.2.1 local MapReduce, configured by operator through --hive-init",
+  "dataset": {
+    "manifest": "/tmp/hiverust-hGS3m7/datasets/hive-perf-bbcmq6xo/manifest.json",
+    "manifest_sha256": "b2cc286c5eb3e8ce557ae1b1f2e9c8aa8ef67f69c97cb942d335f789f6f5343f",
+    "rows": 1000000,
+    "files": [
+      {
+        "path": "/tmp/hiverust-hGS3m7/datasets/hive-perf-bbcmq6xo/fact/part-00000.tsv",
+        "bytes": 24653530,
+        "sha256": "3b63ad3f76095aaf0d6edfeac393dabf1bf1a6341ce9247712159353e131de0e"
+      },
+      {
+        "path": "/tmp/hiverust-hGS3m7/datasets/hive-perf-bbcmq6xo/dimension/part-00000.tsv",
+        "bytes": 822,
+        "sha256": "e700cbef4a7cbc45afa6170168fb46c11b8358358918ada97c7df1ad4584eb04"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "scan",
+      "ordered": false,
+      "sql": "SELECT COUNT(*), SUM(amount) FROM hperf_5c8e35dfe4564b89adf0647eb3bc14da_fact"
+    },
+    {
+      "name": "filter",
+      "ordered": false,
+      "sql": "SELECT COUNT(*), SUM(amount) FROM hperf_5c8e35dfe4564b89adf0647eb3bc14da_fact WHERE amount >= 500 AND bucket_id < 16"
+    },
+    {
+      "name": "group",
+      "ordered": false,
+      "sql": "SELECT bucket_id, COUNT(*), SUM(amount) FROM hperf_5c8e35dfe4564b89adf0647eb3bc14da_fact GROUP BY bucket_id"
+    },
+    {
+      "name": "join",
+      "ordered": false,
+      "sql": "SELECT f.item_id, d.bucket_label FROM hperf_5c8e35dfe4564b89adf0647eb3bc14da_fact f JOIN hperf_5c8e35dfe4564b89adf0647eb3bc14da_dim d ON f.bucket_id = d.bucket_id WHERE f.item_id < 64"
+    },
+    {
+      "name": "sort_limit",
+      "ordered": true,
+      "sql": "SELECT item_id, amount FROM hperf_5c8e35dfe4564b89adf0647eb3bc14da_fact ORDER BY amount DESC, item_id ASC LIMIT 25"
+    }
+  ],
+  "endpoints": [
+    {
+      "name": "hive",
+      "host": "127.0.0.1",
+      "port": 10000
+    },
+    {
+      "name": "rust",
+      "host": "127.0.0.1",
+      "port": 10001
+    }
+  ],
+  "setup": [
+    {
+      "endpoint": "hive",
+      "status": "ok",
+      "tables": [
+        "hperf_5c8e35dfe4564b89adf0647eb3bc14da_fact",
+        "hperf_5c8e35dfe4564b89adf0647eb3bc14da_dim"
+      ]
+    },
+    {
+      "endpoint": "rust",
+      "status": "ok",
+      "tables": [
+        "hperf_5c8e35dfe4564b89adf0647eb3bc14da_fact",
+        "hperf_5c8e35dfe4564b89adf0647eb3bc14da_dim"
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "case": "scan",
+      "phase": "warmup",
+      "round": 1,
+      "endpoint": "hive",
+      "execution_order": 1,
+      "status": "ok",
+      "seconds": 3.163201673,
+      "row_count": 1,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "expected_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "warmup",
+      "round": 1,
+      "endpoint": "rust",
+      "execution_order": 2,
+      "status": "ok",
+      "seconds": 0.731329965,
+      "row_count": 1,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "expected_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "warmup",
+      "round": 1,
+      "endpoint": "rust",
+      "execution_order": 3,
+      "status": "ok",
+      "seconds": 0.551691239,
+      "row_count": 1,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "expected_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "warmup",
+      "round": 1,
+      "endpoint": "hive",
+      "execution_order": 4,
+      "status": "ok",
+      "seconds": 3.203122236,
+      "row_count": 1,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "expected_match": true
+    },
+    {
+      "case": "group",
+      "phase": "warmup",
+      "round": 1,
+      "endpoint": "hive",
+      "execution_order": 5,
+      "status": "ok",
+      "seconds": 3.293522335,
+      "row_count": 64,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "expected_match": true
+    },
+    {
+      "case": "group",
+      "phase": "warmup",
+      "round": 1,
+      "endpoint": "rust",
+      "execution_order": 6,
+      "status": "ok",
+      "seconds": 0.871330594,
+      "row_count": 64,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "expected_match": true
+    },
+    {
+      "case": "join",
+      "phase": "warmup",
+      "round": 1,
+      "endpoint": "rust",
+      "execution_order": 7,
+      "status": "ok",
+      "seconds": 1.24578289,
+      "row_count": 64,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "expected_match": true
+    },
+    {
+      "case": "join",
+      "phase": "warmup",
+      "round": 1,
+      "endpoint": "hive",
+      "execution_order": 8,
+      "status": "ok",
+      "seconds": 3.485399106,
+      "row_count": 64,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "expected_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "warmup",
+      "round": 1,
+      "endpoint": "hive",
+      "execution_order": 9,
+      "status": "ok",
+      "seconds": 4.12353157,
+      "row_count": 25,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "expected_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "warmup",
+      "round": 1,
+      "endpoint": "rust",
+      "execution_order": 10,
+      "status": "ok",
+      "seconds": 0.975819054,
+      "row_count": 25,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "expected_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 1,
+      "endpoint": "rust",
+      "execution_order": 11,
+      "status": "ok",
+      "seconds": 0.634424206,
+      "row_count": 1,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "expected_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 1,
+      "endpoint": "hive",
+      "execution_order": 12,
+      "status": "ok",
+      "seconds": 3.284033843,
+      "row_count": 1,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "expected_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 1,
+      "endpoint": "hive",
+      "execution_order": 13,
+      "status": "ok",
+      "seconds": 3.250437555,
+      "row_count": 1,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "expected_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 1,
+      "endpoint": "rust",
+      "execution_order": 14,
+      "status": "ok",
+      "seconds": 0.694100214,
+      "row_count": 1,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "expected_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 1,
+      "endpoint": "rust",
+      "execution_order": 15,
+      "status": "ok",
+      "seconds": 0.843554688,
+      "row_count": 64,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "expected_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 1,
+      "endpoint": "hive",
+      "execution_order": 16,
+      "status": "ok",
+      "seconds": 3.045556717,
+      "row_count": 64,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "expected_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 1,
+      "endpoint": "hive",
+      "execution_order": 17,
+      "status": "ok",
+      "seconds": 3.353825694,
+      "row_count": 64,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "expected_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 1,
+      "endpoint": "rust",
+      "execution_order": 18,
+      "status": "ok",
+      "seconds": 1.127562443,
+      "row_count": 64,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "expected_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 1,
+      "endpoint": "rust",
+      "execution_order": 19,
+      "status": "ok",
+      "seconds": 0.915522279,
+      "row_count": 25,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "expected_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 1,
+      "endpoint": "hive",
+      "execution_order": 20,
+      "status": "ok",
+      "seconds": 4.151292739,
+      "row_count": 25,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "expected_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 2,
+      "endpoint": "hive",
+      "execution_order": 21,
+      "status": "ok",
+      "seconds": 5.122933273,
+      "row_count": 25,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "expected_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 2,
+      "endpoint": "rust",
+      "execution_order": 22,
+      "status": "ok",
+      "seconds": 1.01434739,
+      "row_count": 25,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "expected_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 2,
+      "endpoint": "rust",
+      "execution_order": 23,
+      "status": "ok",
+      "seconds": 0.981136178,
+      "row_count": 64,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "expected_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 2,
+      "endpoint": "hive",
+      "execution_order": 24,
+      "status": "ok",
+      "seconds": 3.501328612,
+      "row_count": 64,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "expected_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 2,
+      "endpoint": "hive",
+      "execution_order": 25,
+      "status": "ok",
+      "seconds": 3.30591436,
+      "row_count": 64,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "expected_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 2,
+      "endpoint": "rust",
+      "execution_order": 26,
+      "status": "ok",
+      "seconds": 0.847007518,
+      "row_count": 64,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "expected_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 2,
+      "endpoint": "rust",
+      "execution_order": 27,
+      "status": "ok",
+      "seconds": 0.538750082,
+      "row_count": 1,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "expected_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 2,
+      "endpoint": "hive",
+      "execution_order": 28,
+      "status": "ok",
+      "seconds": 3.164566262,
+      "row_count": 1,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "expected_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 2,
+      "endpoint": "hive",
+      "execution_order": 29,
+      "status": "ok",
+      "seconds": 3.155442744,
+      "row_count": 1,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "expected_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 2,
+      "endpoint": "rust",
+      "execution_order": 30,
+      "status": "ok",
+      "seconds": 0.732526733,
+      "row_count": 1,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "expected_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 3,
+      "endpoint": "rust",
+      "execution_order": 31,
+      "status": "ok",
+      "seconds": 0.608761421,
+      "row_count": 1,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "expected_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 3,
+      "endpoint": "hive",
+      "execution_order": 32,
+      "status": "ok",
+      "seconds": 3.25226859,
+      "row_count": 1,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "expected_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 3,
+      "endpoint": "hive",
+      "execution_order": 33,
+      "status": "ok",
+      "seconds": 3.116197319,
+      "row_count": 1,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "expected_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 3,
+      "endpoint": "rust",
+      "execution_order": 34,
+      "status": "ok",
+      "seconds": 0.681472873,
+      "row_count": 1,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "expected_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 3,
+      "endpoint": "rust",
+      "execution_order": 35,
+      "status": "ok",
+      "seconds": 0.812053288,
+      "row_count": 64,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "expected_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 3,
+      "endpoint": "hive",
+      "execution_order": 36,
+      "status": "ok",
+      "seconds": 3.150525205,
+      "row_count": 64,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "expected_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 3,
+      "endpoint": "hive",
+      "execution_order": 37,
+      "status": "ok",
+      "seconds": 3.317532714,
+      "row_count": 64,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "expected_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 3,
+      "endpoint": "rust",
+      "execution_order": 38,
+      "status": "ok",
+      "seconds": 1.19766181,
+      "row_count": 64,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "expected_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 3,
+      "endpoint": "rust",
+      "execution_order": 39,
+      "status": "ok",
+      "seconds": 0.997046625,
+      "row_count": 25,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "expected_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 3,
+      "endpoint": "hive",
+      "execution_order": 40,
+      "status": "ok",
+      "seconds": 4.223211598,
+      "row_count": 25,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "expected_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 4,
+      "endpoint": "hive",
+      "execution_order": 41,
+      "status": "ok",
+      "seconds": 4.161686035,
+      "row_count": 25,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "expected_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 4,
+      "endpoint": "rust",
+      "execution_order": 42,
+      "status": "ok",
+      "seconds": 0.938514113,
+      "row_count": 25,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "expected_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 4,
+      "endpoint": "rust",
+      "execution_order": 43,
+      "status": "ok",
+      "seconds": 0.983380923,
+      "row_count": 64,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "expected_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 4,
+      "endpoint": "hive",
+      "execution_order": 44,
+      "status": "ok",
+      "seconds": 3.311312574,
+      "row_count": 64,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "expected_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 4,
+      "endpoint": "hive",
+      "execution_order": 45,
+      "status": "ok",
+      "seconds": 4.129652704,
+      "row_count": 64,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "expected_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 4,
+      "endpoint": "rust",
+      "execution_order": 46,
+      "status": "ok",
+      "seconds": 0.997320767,
+      "row_count": 64,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "expected_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 4,
+      "endpoint": "rust",
+      "execution_order": 47,
+      "status": "ok",
+      "seconds": 0.667867122,
+      "row_count": 1,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "expected_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 4,
+      "endpoint": "hive",
+      "execution_order": 48,
+      "status": "ok",
+      "seconds": 3.229406171,
+      "row_count": 1,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "expected_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 4,
+      "endpoint": "hive",
+      "execution_order": 49,
+      "status": "ok",
+      "seconds": 3.06644752,
+      "row_count": 1,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "expected_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 4,
+      "endpoint": "rust",
+      "execution_order": 50,
+      "status": "ok",
+      "seconds": 0.71609769,
+      "row_count": 1,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "expected_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 5,
+      "endpoint": "rust",
+      "execution_order": 51,
+      "status": "ok",
+      "seconds": 0.606675519,
+      "row_count": 1,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "expected_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 5,
+      "endpoint": "hive",
+      "execution_order": 52,
+      "status": "ok",
+      "seconds": 3.097905992,
+      "row_count": 1,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "expected_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 5,
+      "endpoint": "hive",
+      "execution_order": 53,
+      "status": "ok",
+      "seconds": 3.125147459,
+      "row_count": 1,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "expected_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 5,
+      "endpoint": "rust",
+      "execution_order": 54,
+      "status": "ok",
+      "seconds": 0.640647866,
+      "row_count": 1,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "expected_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 5,
+      "endpoint": "rust",
+      "execution_order": 55,
+      "status": "ok",
+      "seconds": 0.935819638,
+      "row_count": 64,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "expected_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 5,
+      "endpoint": "hive",
+      "execution_order": 56,
+      "status": "ok",
+      "seconds": 3.143640029,
+      "row_count": 64,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "expected_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 5,
+      "endpoint": "hive",
+      "execution_order": 57,
+      "status": "ok",
+      "seconds": 3.230370451,
+      "row_count": 64,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "expected_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 5,
+      "endpoint": "rust",
+      "execution_order": 58,
+      "status": "ok",
+      "seconds": 1.104505571,
+      "row_count": 64,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "expected_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 5,
+      "endpoint": "rust",
+      "execution_order": 59,
+      "status": "ok",
+      "seconds": 0.835666669,
+      "row_count": 25,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "expected_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 5,
+      "endpoint": "hive",
+      "execution_order": 60,
+      "status": "ok",
+      "seconds": 5.07165965,
+      "row_count": 25,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "expected_match": true
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "scan",
+      "phase": "warmup",
+      "round": 1,
+      "equal": true
+    },
+    {
+      "case": "filter",
+      "phase": "warmup",
+      "round": 1,
+      "equal": true
+    },
+    {
+      "case": "group",
+      "phase": "warmup",
+      "round": 1,
+      "equal": true
+    },
+    {
+      "case": "join",
+      "phase": "warmup",
+      "round": 1,
+      "equal": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "warmup",
+      "round": 1,
+      "equal": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 1,
+      "equal": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 1,
+      "equal": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 1,
+      "equal": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 1,
+      "equal": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 1,
+      "equal": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 2,
+      "equal": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 2,
+      "equal": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 2,
+      "equal": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 2,
+      "equal": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 2,
+      "equal": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 3,
+      "equal": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 3,
+      "equal": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 3,
+      "equal": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 3,
+      "equal": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 3,
+      "equal": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 4,
+      "equal": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 4,
+      "equal": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 4,
+      "equal": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 4,
+      "equal": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 4,
+      "equal": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 5,
+      "equal": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 5,
+      "equal": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 5,
+      "equal": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 5,
+      "equal": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 5,
+      "equal": true
+    }
+  ],
+  "cleanup": {
+    "hive": [
+      {
+        "table": "hperf_5c8e35dfe4564b89adf0647eb3bc14da_dim",
+        "status": "dropped"
+      },
+      {
+        "table": "hperf_5c8e35dfe4564b89adf0647eb3bc14da_fact",
+        "status": "dropped"
+      }
+    ],
+    "rust": [
+      {
+        "table": "hperf_5c8e35dfe4564b89adf0647eb3bc14da_dim",
+        "status": "dropped"
+      },
+      {
+        "table": "hperf_5c8e35dfe4564b89adf0647eb3bc14da_fact",
+        "status": "dropped"
+      }
+    ]
+  },
+  "statistics": {
+    "scan": {
+      "hive": {
+        "valid_rounds": 5,
+        "requested_rounds": 5,
+        "min_seconds": 3.06644752,
+        "median_seconds": 3.155442744,
+        "mean_seconds": 3.1712197378,
+        "p95_seconds": 3.2776807924,
+        "max_seconds": 3.284033843
+      },
+      "rust": {
+        "valid_rounds": 5,
+        "requested_rounds": 5,
+        "min_seconds": 0.606675519,
+        "median_seconds": 0.634424206,
+        "mean_seconds": 0.6596971138000001,
+        "p95_seconds": 0.7292409244,
+        "max_seconds": 0.732526733
+      },
+      "hive_over_rust_median_ratio": 4.973711144936988
+    },
+    "filter": {
+      "hive": {
+        "valid_rounds": 5,
+        "requested_rounds": 5,
+        "min_seconds": 3.116197319,
+        "median_seconds": 3.164566262,
+        "mean_seconds": 3.1771509532,
+        "p95_seconds": 3.2462312782,
+        "max_seconds": 3.250437555
+      },
+      "rust": {
+        "valid_rounds": 5,
+        "requested_rounds": 5,
+        "min_seconds": 0.538750082,
+        "median_seconds": 0.667867122,
+        "mean_seconds": 0.6445676314,
+        "p95_seconds": 0.6915747458,
+        "max_seconds": 0.694100214
+      },
+      "hive_over_rust_median_ratio": 4.738317185794932
+    },
+    "group": {
+      "hive": {
+        "valid_rounds": 5,
+        "requested_rounds": 5,
+        "min_seconds": 3.045556717,
+        "median_seconds": 3.150525205,
+        "mean_seconds": 3.3550578030000002,
+        "p95_seconds": 3.9649050351999997,
+        "max_seconds": 4.129652704
+      },
+      "rust": {
+        "valid_rounds": 5,
+        "requested_rounds": 5,
+        "min_seconds": 0.812053288,
+        "median_seconds": 0.847007518,
+        "mean_seconds": 0.8871511798,
+        "p95_seconds": 0.9850205412,
+        "max_seconds": 0.997320767
+      },
+      "hive_over_rust_median_ratio": 3.7195953259531755
+    },
+    "join": {
+      "hive": {
+        "valid_rounds": 5,
+        "requested_rounds": 5,
+        "min_seconds": 3.230370451,
+        "median_seconds": 3.317532714,
+        "mean_seconds": 3.342874009,
+        "p95_seconds": 3.4718280284,
+        "max_seconds": 3.501328612
+      },
+      "rust": {
+        "valid_rounds": 5,
+        "requested_rounds": 5,
+        "min_seconds": 0.981136178,
+        "median_seconds": 1.104505571,
+        "mean_seconds": 1.078849385,
+        "p95_seconds": 1.1836419366,
+        "max_seconds": 1.19766181
+      },
+      "hive_over_rust_median_ratio": 3.003636016970348
+    },
+    "sort_limit": {
+      "hive": {
+        "valid_rounds": 5,
+        "requested_rounds": 5,
+        "min_seconds": 4.151292739,
+        "median_seconds": 4.223211598,
+        "mean_seconds": 4.546156659,
+        "p95_seconds": 5.1126785484,
+        "max_seconds": 5.122933273
+      },
+      "rust": {
+        "valid_rounds": 5,
+        "requested_rounds": 5,
+        "min_seconds": 0.835666669,
+        "median_seconds": 0.938514113,
+        "mean_seconds": 0.9402194152,
+        "p95_seconds": 1.010887237,
+        "max_seconds": 1.01434739
+      },
+      "hive_over_rust_median_ratio": 4.499891412927532
+    }
+  },
+  "client_versions": {
+    "PyHive": "0.7.0",
+    "thrift": "0.22.0"
+  },
+  "finished_utc": "2026-12-17T05:29:23.916639+00:00"
+}

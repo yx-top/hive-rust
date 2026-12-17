@@ -1,0 +1,25 @@
+{
+  "check": "probe_regressions",
+  "mode": "files",
+  "cli_sha256": "7ca68fdb0e481b601f5f9da82ac63799992d8a53599f00b15610080dcc22783e",
+  "cases_checked": 5230,
+  "outcomes": {
+    "positive_execution_error": 4108,
+    "negative_error_unverified": 1100,
+    "negative_unexpected_success": 1,
+    "stdout_difference": 3,
+    "positive_success_unverified": 15,
+    "stdout_match": 3
+  },
+  "compatibility_certified": false,
+  "baseline_cli_sha256": "4a1a13521594bb98de35ac605d4c69679aae6185982a2f19cef2e8d28be12e2f",
+  "regressions": [
+    [
+      "ql/src/test/queries/clientnegative/decimal_precision_1.q",
+      null,
+      "negative_error_unverified",
+      "negative_unexpected_success"
+    ]
+  ],
+  "new_stdout_matches": []
+}

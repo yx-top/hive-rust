@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "checks": [
+    "official_421_idl_source_export_two_identical_full_reads",
+    "managed_conversion_requires_explicit_option",
+    "partition_export_limit_fails_instead_of_truncating",
+    "apply_interruption_and_partial_journal_recovery",
+    "destination_a_strict_verified_idempotent_7_objects",
+    "export_plan_apply_verify_cli_roundtrip",
+    "destination_conflict_preflight_is_nonmutating",
+    "destination_b_strict_verified_idempotent_7_objects",
+    "reject_unsupported_acid",
+    "reject_unsupported_complex",
+    "reject_unsupported_bucket",
+    "reject_unsupported_privileges",
+    "reject_unsupported_view",
+    "all_source_data_sentinels_unchanged"
+  ],
+  "objects_per_destination": 7,
+  "source_fixture": "unchanged official Hive 4.2.1 generated IDL Python server; not Apache Java HMS",
+  "apache_java_hms_executed": false
+}

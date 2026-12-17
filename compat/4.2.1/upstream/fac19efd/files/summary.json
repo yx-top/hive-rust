@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "mode": "files",
+  "started": "2026-12-17T08:45:13.615828+00:00",
+  "commit": "5399e73aade192795d867ae6be9c6423068024f6",
+  "archive_sha256": "7cb48ffc2f6d664e2956e7cad147512b172050890f0b1f9c908cc8ed7bc4654b",
+  "image": "sha256:2da41d7aefe9a1aad05b94dd7a113ea732e9b4b4160159d3e901dccafdd30d50",
+  "pattern": ".*",
+  "official_java_qtest_executed": false,
+  "total_qfiles": 5230,
+  "selected": 5230,
+  "fixture_sha256": {
+    "kv1.txt": "96e5b36ea409132ce366fc459df1644480c57c8979845ea773f39db172499fc4",
+    "kv3.txt": "669a79ae29c63dd44efff46e52124e71095390aa7df3a684c5a39fa97be30c79"
+  },
+  "timeout_seconds": 5,
+  "status": "gaps",
+  "cli_sha256": "7ca68fdb0e481b601f5f9da82ac63799992d8a53599f00b15610080dcc22783e",
+  "completed": "2026-12-17T08:47:45.017835+00:00",
+  "processed": 5230,
+  "outcomes": {
+    "positive_execution_error": 4108,
+    "negative_error_unverified": 1100,
+    "negative_unexpected_success": 1,
+    "stdout_difference": 3,
+    "positive_success_unverified": 15,
+    "stdout_match": 3
+  },
+  "results_sha256": "b468121cd4b04694e7e74bede2e04b0f2fde6dee9035b4cc78d3be0c0ceee69b",
+  "examples": {
+    "positive_execution_error": [
+      "accumulo-handler/src/test/queries/positive/accumulo_custom_key.q",
+      "accumulo-handler/src/test/queries/positive/accumulo_custom_key2.q",
+      "accumulo-handler/src/test/queries/positive/accumulo_index.q",
+      "accumulo-handler/src/test/queries/positive/accumulo_joins.q",
+      "accumulo-handler/src/test/queries/positive/accumulo_predicate_pushdown.q"
+    ],
+    "negative_error_unverified": [
+      "contrib/src/test/queries/clientnegative/case_with_row_sequence.q",
+      "contrib/src/test/queries/clientnegative/invalid_row_sequence.q",
+      "contrib/src/test/queries/clientnegative/serde_regex.q",
+      "contrib/src/test/queries/clientnegative/udtf_explode2.q",
+      "hbase-handler/src/test/queries/negative/cascade_dbdrop.q"
+    ],
+    "negative_unexpected_success": [
+      "ql/src/test/queries/clientnegative/decimal_precision_1.q"
+    ],
+    "stdout_difference": [
+      "ql/src/test/queries/clientpositive/cast2.q",
+      "ql/src/test/queries/clientpositive/cast4.q",
+      "ql/src/test/queries/clientpositive/min_structvalue.q"
+    ],
+    "positive_success_unverified": [
+      "ql/src/test/queries/clientpositive/cast3.q",
+      "ql/src/test/queries/clientpositive/cmdwithcomments.q",
+      "ql/src/test/queries/clientpositive/column_name_is_table_alias.q",
+      "ql/src/test/queries/clientpositive/desc_non_existent_tbl.q",
+      "ql/src/test/queries/clientpositive/groupby_mutli_insert_common_distinct.q"
+    ],
+    "stdout_match": [
+      "ql/src/test/queries/clientpositive/non_ascii_literal1.q",
+      "ql/src/test/queries/clientpositive/semicolon.q",
+      "ql/src/test/queries/clientpositive/timestamp_dst.q"
+    ]
+  },
+  "common_execution_errors": [
+    [
+      "Error: SQL parse error at token 0: unsupported SQL statement",
+      2811
+    ],
+    [
+      "Error: SQL parse error at token 2: expected semicolon or end of input",
+      112
+    ],
+    [
+      "Error: SQL parse error at token 1: expected TABLE",
+      52
+    ],
+    [
+      "Error: SQL parse error at token 14: unsupported SQL statement",
+      42
+    ],
+    [
+      "Error: SQL parse error at token 11: unsupported SQL statement",
+      34
+    ],
+    [
+      "Error: SQL parse error at token 2: unexpected character '$'",
+      22
+    ],
+    [
+      "Error: SQL parse error at token 3: expected (",
+      21
+    ],
+    [
+      "Error: SQL parse error at token 10: expected )",
+      21
+    ],
+    [
+      "Error: SQL parse error at token 6: expected )",
+      20
+    ],
+    [
+      "Error: SQL parse error at token 20: unsupported SQL statement",
+      19
+    ],
+    [
+      "Error: SQL parse error at token 1: unexpected character '$'",
+      16
+    ],
+    [
+      "Error: SQL parse error at token 17: unsupported SQL statement",
+      15
+    ]
+  ]
+}

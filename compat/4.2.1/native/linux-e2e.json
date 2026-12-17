@@ -1,0 +1,174 @@
+{
+  "format_version": 1,
+  "status": "passed",
+  "checks": [
+    {
+      "name": "hiveserver2:cycle_1:health_ready",
+      "status": "passed",
+      "details": {
+        "health_http_status": 200,
+        "ready_http_status": 200
+      },
+      "seconds": 0.0091
+    },
+    {
+      "name": "hiveserver2:cycle_1:idle_slot_release",
+      "status": "passed",
+      "seconds": 1.0043
+    },
+    {
+      "name": "hiveserver2:cycle_1:shared_catalog_and_rows",
+      "status": "passed",
+      "details": {
+        "rows": [
+          [
+            1,
+            "persisted-a"
+          ],
+          [
+            2,
+            "persisted-b"
+          ]
+        ],
+        "restarted": false
+      },
+      "seconds": 0.0179
+    },
+    {
+      "name": "hiveserver2:cycle_1:sigterm_with_idle_client",
+      "status": "passed",
+      "details": {
+        "exit_code": 0,
+        "seconds": 0.0039,
+        "idle_connection_closed": true,
+        "rpc_and_admin_closed": true
+      },
+      "seconds": 0.0076
+    },
+    {
+      "name": "metastore:cycle_1:health_ready",
+      "status": "passed",
+      "details": {
+        "health_http_status": 200,
+        "ready_http_status": 200
+      },
+      "seconds": 0.0042
+    },
+    {
+      "name": "metastore:cycle_1:idle_slot_release",
+      "status": "passed",
+      "seconds": 1.005
+    },
+    {
+      "name": "metastore:cycle_1:shared_catalog_and_rows",
+      "status": "passed",
+      "details": {
+        "persisted_table_visible": true,
+        "restarted": false
+      },
+      "seconds": 0.0019
+    },
+    {
+      "name": "metastore:cycle_1:sigterm_with_idle_client",
+      "status": "passed",
+      "details": {
+        "exit_code": 0,
+        "seconds": 0.0037,
+        "idle_connection_closed": true,
+        "rpc_and_admin_closed": true
+      },
+      "seconds": 0.0072
+    },
+    {
+      "name": "cli:independent_persistent_rows",
+      "status": "passed",
+      "details": {
+        "rows_verified": 2
+      },
+      "seconds": 0.0411
+    },
+    {
+      "name": "hiveserver2:cycle_2:health_ready",
+      "status": "passed",
+      "details": {
+        "health_http_status": 200,
+        "ready_http_status": 200
+      },
+      "seconds": 0.0041
+    },
+    {
+      "name": "hiveserver2:cycle_2:idle_slot_release",
+      "status": "passed",
+      "seconds": 1.0046
+    },
+    {
+      "name": "hiveserver2:cycle_2:shared_catalog_and_rows",
+      "status": "passed",
+      "details": {
+        "rows": [
+          [
+            1,
+            "persisted-a"
+          ],
+          [
+            2,
+            "persisted-b"
+          ]
+        ],
+        "restarted": true
+      },
+      "seconds": 0.0068
+    },
+    {
+      "name": "hiveserver2:cycle_2:sigterm_with_idle_client",
+      "status": "passed",
+      "details": {
+        "exit_code": 0,
+        "seconds": 0.0036,
+        "idle_connection_closed": true,
+        "rpc_and_admin_closed": true
+      },
+      "seconds": 0.0071
+    },
+    {
+      "name": "metastore:cycle_2:health_ready",
+      "status": "passed",
+      "details": {
+        "health_http_status": 200,
+        "ready_http_status": 200
+      },
+      "seconds": 0.0044
+    },
+    {
+      "name": "metastore:cycle_2:idle_slot_release",
+      "status": "passed",
+      "seconds": 1.0069
+    },
+    {
+      "name": "metastore:cycle_2:shared_catalog_and_rows",
+      "status": "passed",
+      "details": {
+        "persisted_table_visible": true,
+        "restarted": true
+      },
+      "seconds": 0.0021
+    },
+    {
+      "name": "metastore:cycle_2:sigterm_with_idle_client",
+      "status": "passed",
+      "details": {
+        "exit_code": 0,
+        "seconds": 0.0039,
+        "idle_connection_closed": true,
+        "rpc_and_admin_closed": true
+      },
+      "seconds": 0.0081
+    }
+  ],
+  "python": "3.11.2",
+  "network": "loopback_only",
+  "platform": "linux",
+  "uid": 10001,
+  "gid": 10001,
+  "binary_sha256": "7c94f0263ad6e41f86f174dc89c6804e530a5585944ba1e61c93320aeddb9c0e"
+}

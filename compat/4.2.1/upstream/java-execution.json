@@ -1,0 +1,1022 @@
+{
+  "schema": 1,
+  "upstream_commit": "5399e73aade192795d867ae6be9c6423068024f6",
+  "archive_sha256": "7cb48ffc2f6d664e2956e7cad147512b172050890f0b1f9c908cc8ed7bc4654b",
+  "rust_compatibility_proven": false,
+  "default_reactor_pass_established": false,
+  "itests_reactor_pass_established": false,
+  "runs": [
+    {
+      "status": "failed",
+      "mode": "module",
+      "java_version": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.6.87.2-microsoft-standard-wsl2\", arch: \"amd64\", family: \"unix\"",
+      "exit_code": 1,
+      "totals": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 55.33,
+      "resource_limits": {
+        "maven_threads": 1,
+        "surefire_fork_count": 1,
+        "java_active_processors": 2,
+        "maven_heap_mb": 2048,
+        "timeout_seconds": 1200,
+        "test_heap": "unchanged upstream POM; storage-api uses 3 GiB"
+      },
+      "maven_log_sha256": "570aacccc725bb5ad38e32baab3493d4aea14d0d3e67b86faad3781d89d65ffc",
+      "xml_reports": [],
+      "unexecuted_scopes": [
+        "remaining reactor modules",
+        "itests profile",
+        "requested run incomplete; unexecuted downstream tests remain unverified"
+      ],
+      "test_selector": null,
+      "qfile_selector": null,
+      "reactor_summary": [],
+      "name": "storage-api-01",
+      "retained_report": "target/upstream-java/storage-api-01/report.json",
+      "failure_stage": "Maven core extension resolution before Java tests",
+      "failed_testcases": [],
+      "reactor_module_statuses": {
+        "success": 0,
+        "failure": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "status": "failed",
+      "mode": "module",
+      "java_version": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.6.87.2-microsoft-standard-wsl2\", arch: \"amd64\", family: \"unix\"",
+      "exit_code": 1,
+      "totals": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 16.82,
+      "resource_limits": {
+        "maven_threads": 1,
+        "surefire_fork_count": 1,
+        "java_active_processors": 2,
+        "maven_heap_mb": 2048,
+        "timeout_seconds": 1200,
+        "test_heap": "unchanged upstream POM; storage-api uses 3 GiB"
+      },
+      "maven_log_sha256": "c4ed28efdfe2e8dd91fd590c16a918ef953d1d7dd334a1d1535a48f5ed3c23d5",
+      "xml_reports": [],
+      "unexecuted_scopes": [
+        "remaining reactor modules",
+        "itests profile",
+        "requested run incomplete; unexecuted downstream tests remain unverified"
+      ],
+      "test_selector": null,
+      "qfile_selector": null,
+      "reactor_summary": [],
+      "name": "storage-api-02",
+      "retained_report": "target/upstream-java/storage-api-02/report.json",
+      "failure_stage": "Maven core extension resolution before Java tests",
+      "failed_testcases": [],
+      "reactor_module_statuses": {
+        "success": 0,
+        "failure": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "status": "passed",
+      "mode": "module",
+      "java_version": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.6.87.2-microsoft-standard-wsl2\", arch: \"amd64\", family: \"unix\"",
+      "exit_code": 0,
+      "totals": {
+        "tests": 210,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 439.156,
+      "resource_limits": {
+        "maven_threads": 1,
+        "surefire_fork_count": 1,
+        "java_active_processors": 2,
+        "maven_heap_mb": 2048,
+        "timeout_seconds": 1200,
+        "test_heap": "unchanged upstream POM; storage-api uses 3 GiB"
+      },
+      "maven_log_sha256": "93c1dc65a2365af510f5aab003cf69a9674b769407a59b7c1129ecd94ddaa701",
+      "xml_reports": [
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.TestDatabaseName.xml",
+          "sha256": "e67444c01de5b5bccf8a9e3316e630de78ab136164bdf9cfe0c1a6d313b5298a",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.TestTableName.xml",
+          "sha256": "dc62a09c035de2b6dd75b66bd73d644f6cd2f13dc9606987d9c88e650dd3544a",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.TestValidCompactorWriteIdList.xml",
+          "sha256": "480d2874b8b068020ca2876a147cfa39573d5994c37038f48cc14a1fc623bf68",
+          "tests": 11,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.TestValidReadTxnList.xml",
+          "sha256": "0afe207a3fbd94c6df1c6133e708bf7ca37419f43a32053a0a6e942b58482967",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.TestValidReaderWriteIdList.xml",
+          "sha256": "3a68164e15f2f67fff97b7006f5bc0d2c89c160da5f339eec0165af124eedf72",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.io.TestDiskRangeList.xml",
+          "sha256": "47de3f09c3a1f89d14a0fa4f24990a187d6607014ca39b64b1d453fc778f3fe7",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.type.TestHiveDecimal.xml",
+          "sha256": "4e5c9398ee3adac8ee5aeb87cd57ff7b9c9e84ebd84ef430ebe6d2a773ecf3af",
+          "tests": 87,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.type.TestHiveDecimalVersion.xml",
+          "sha256": "480c6c6898d6c5c6532c8b1aed66a2dd53efea51d181d3561b04d3d3c44f98fe",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestBytesColumnVector.xml",
+          "sha256": "c869830c7f19e9773959f631e41dc602d61120f37e481f798c1a5fc9661d3c5e",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestDateColumnVector.xml",
+          "sha256": "0e7c1544d88619bb7ea8c71522e08060488bbf5f928ecca6657f161feeaaf49b",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestListColumnVector.xml",
+          "sha256": "29f7632d4ec39039dde20eb657dfd5efa243732f599dd5461afcdf9e7da8378a",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestMapColumnVector.xml",
+          "sha256": "424d3c51aa092328006c4ca206daaf20280f19170baaa063c7592a87931a352f",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestStructColumnVector.xml",
+          "sha256": "ebae3c1b7be7b830acb957cb5a3bedc1bf9c470bf0c94700e6e27f68c4418968",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestTimestampColumnVector.xml",
+          "sha256": "ce384d0058ce0ac8901123c3287a53ca27eee0e2601a6255437ccce35c468780",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestUnionColumnVector.xml",
+          "sha256": "f72797bc618fe9f0e32fa17a7b6036d9c6dd3f05bd25f7eb056328a9ecb83715",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.expressions.TestStringExpr.xml",
+          "sha256": "0763ff3c2d6e9715ea8986237b6149c855ea57d8635eb6fb9238c097342218e3",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.io.sarg.TestSearchArgumentFactory.xml",
+          "sha256": "abad5097134a2e40acffdc35a7fcef0fc310aa337c204d277699f0156b53e75c",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.util.TestJavaDataModel.xml",
+          "sha256": "8f16e895005028a20f79ce6d436f6becc242c0ebc233e6a777fde780d3c35013",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.serde2.io.TestHiveDecimalWritable.xml",
+          "sha256": "751e408ff988bf4b8405f8b320443bb03d6aa3db68a43b3b5ab4923df2a00e51",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.serde2.io.TestHiveDecimalWritableVersion.xml",
+          "sha256": "255503866315568b5ac70a0baae28ef0bce0e8a073241cad50c72740e0c3f644",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hive.common.util.TestBloomFilter.xml",
+          "sha256": "35f0e44c05654d67051a7ab33fe649e4ae3b3007177a23a17b74b1f16c513a3b",
+          "tests": 22,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hive.common.util.TestBloomKFilter.xml",
+          "sha256": "387ed7210bbce9e1286ac5abb9b8ab873f7429b4ca934ccd4afbf6a7bab2f7f3",
+          "tests": 19,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hive.common.util.TestMurmur3.xml",
+          "sha256": "b3d647b3c8a09db5c832495bc6ce03fcd7477b353badf3d7c8a797f4a3ef34d4",
+          "tests": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hive.common.util.TestTxnIdUtils.xml",
+          "sha256": "45efae8f0e7f9cc0842b94c7a63f011ec71e9f7666a904a65da48735e51ba03c",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "unexecuted_scopes": [
+        "remaining reactor modules",
+        "itests profile"
+      ],
+      "test_selector": null,
+      "qfile_selector": null,
+      "reactor_summary": [],
+      "name": "storage-api-03",
+      "retained_report": "target/upstream-java/storage-api-03/report.json",
+      "failed_testcases": [],
+      "reactor_module_statuses": {
+        "success": 0,
+        "failure": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "status": "failed",
+      "mode": "itests",
+      "java_version": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.6.87.2-microsoft-standard-wsl2\", arch: \"amd64\", family: \"unix\"",
+      "exit_code": 1,
+      "totals": {
+        "tests": 301,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 2
+      },
+      "seconds": 874.22,
+      "resource_limits": {
+        "maven_threads": 1,
+        "surefire_fork_count": 1,
+        "java_active_processors": 2,
+        "maven_heap_mb": 2048,
+        "timeout_seconds": 900,
+        "test_heap": "unchanged upstream POM; storage-api uses 3 GiB"
+      },
+      "runner_sha256": "fa52309f219e3b0bab1f750f92c10e97543b141915420d6ec926c3690ad7501a",
+      "maven_log_sha256": "179b2518f16c856f3201d9724c4d8f76eeab08cbaae92b897057c6443654b84a",
+      "xml_reports": [
+        {
+          "path": "shims/0.23/target/surefire-reports/TEST-org.apache.hadoop.hive.shims.TestHadoop23Shims.xml",
+          "sha256": "51f413d251b6b1aab6705100bea844efc20baa2e23246157b1408e3b711d09b3",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "shims/common/target/surefire-reports/TEST-org.apache.hadoop.fs.TestProxyFileSystem.xml",
+          "sha256": "a8c135a706ef7191629aa136b09f457188c06565e75922ca85c84f4b5e1ce831",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "shims/common/target/surefire-reports/TEST-org.apache.hadoop.hive.io.TestHdfsUtils.xml",
+          "sha256": "ab0b350b40f446b295f34344f0e2baa701a19795b4de964583d5b4921ee6636c",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.common.IPStackUtilsTest.xml",
+          "sha256": "2affcc7c35e77e09136f12e12b01bb3da6449d27756120065c3842c29404eb08",
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.common.metrics.TestLegacyMetrics.xml",
+          "sha256": "c134f540eff433c4960c8703c3a32d0e9bb561b7bb020b696ded2b353e0c5a66",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.common.metrics.metrics2.TestCodahaleMetrics.xml",
+          "sha256": "80656a075a78c18e6af2f06f96ed8b01870f7eb40bb09713518df4cc9db23560",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.common.metrics.metrics2.TestCodahaleReportersConf.xml",
+          "sha256": "17c4d5af6eb8d180f152a6df86ef3850d99174266f46bb7abc434a2bc38d54e5",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.common.metrics.metrics2.TestMetricVariableRatioGauge.xml",
+          "sha256": "2dd6565bf0271a67a89cc1406f7af9fb6918ae2cb054e162f4198e71a50a2a84",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.DigesterTest.xml",
+          "sha256": "87c072101fbbc0942c7e6cd4c3cc285521f14192510204c21ccdb467acd18e97",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.PocExternalTest.xml",
+          "sha256": "6064ac2e3b1e55cf3eae32a7f4517954233312b1c1dcc905ab7a8317ce4d8793",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.PropertyManagerTest.xml",
+          "sha256": "faf2e69e63ab72deb6f42f0cc5a203376f21b540e4f74dacfc16c0d1f03c1598",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.PropertyMapTest.xml",
+          "sha256": "014be2179d60e22fb8106866cbc5de3730ea6b63bdae74e2d8775c6fb7508408",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.PropertySchemaTest.xml",
+          "sha256": "687dc5c632d98448dd8680cf0c5a7d049a7ead3c557d541afe8a1d016fa1049d",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.PropertyTypeTest.xml",
+          "sha256": "e226c799468a220dafb5c11da83dd770fb9ba3c7fa6170b95a0bf8247659a7eb",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.SoftCacheTest.xml",
+          "sha256": "e7e180e18b7c5f55cc17dce9a27fdaf8eba9a35a1b7c157c79f51d3b62a2fab5",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.utils.RetryTest.xml",
+          "sha256": "f9b6dd6c7c08f1119b3fa6a59c3f333cd556d60c3ad02c5e84a21dc126269cd7",
+          "tests": 5,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.utils.TestMetastoreVersionInfo.xml",
+          "sha256": "8f9770d231c4a2639450bc17f8d386e71022e02c83331a400c64ea7b0ea2b789",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.TestDatabaseName.xml",
+          "sha256": "ff85a000ca6d1f3aec084c2cfa460bc53219bfdee697a80af72558ee97af707a",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.TestTableName.xml",
+          "sha256": "a5de8887378576437e76e3afcf753755bdc56adf4fc0596e101f8d0969437b14",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.TestValidCompactorWriteIdList.xml",
+          "sha256": "f55d47eee615eb66217c4bf4fb17c70dc7d6f7e7a8cd41d3aad20183ec511870",
+          "tests": 11,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.TestValidReadTxnList.xml",
+          "sha256": "3342461345705ca04e55deb183b43f4580eb517cb3b1ef18b68d8a3c96bc8e7a",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.TestValidReaderWriteIdList.xml",
+          "sha256": "9222460987d38b896f1b131fede0661498a5f043a0245462a80cbeb2ba8afe3c",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.io.TestDiskRangeList.xml",
+          "sha256": "4e3ed14e09d5aecd01c1f3c300bd7d45d6c8d1bff2f656461fb012cb0e25aff5",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.type.TestHiveDecimal.xml",
+          "sha256": "874f98ec188ffd48999ba96b0517ab7d02bb41f60206ea8d572dbf3853a8fb29",
+          "tests": 87,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.common.type.TestHiveDecimalVersion.xml",
+          "sha256": "0f5dbfccf69795dd64b12e4b2c1cc54a9962a92c8fb5e84a1b4bd5233310bedf",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestBytesColumnVector.xml",
+          "sha256": "633df5267917459d25fba4c92fec228726993822f7db04f1868df7f2198e5495",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestDateColumnVector.xml",
+          "sha256": "e5aa60fee773731e8ec801c47f2897541c9f795c13c015c98c798a29cf1b73a1",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestListColumnVector.xml",
+          "sha256": "16435c43767a9b8cb43832373ed5a0f52628c088a41dc9a1ea2efdb4d75c2844",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestMapColumnVector.xml",
+          "sha256": "d489fe321ebd9a34ed428604f9364748bc484bba4050de63b911a69e1b0e8877",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestStructColumnVector.xml",
+          "sha256": "7b74297bca6f58e86f6f360e7e87ad18ff2e8aac0f09520fe5ce3f336be88712",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestTimestampColumnVector.xml",
+          "sha256": "ea0bde79fa20ae953c5d2f3c2726a6d76e441e7326ac66e97951770c4f9646a5",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.TestUnionColumnVector.xml",
+          "sha256": "02fd8bb82a8827b72e590c295b9529041238b5635d01682e17c7b28caeb4c339",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.exec.vector.expressions.TestStringExpr.xml",
+          "sha256": "af9dce27de8f7f6926cbad4b822ae2783162040f0a00216e2c08efffd7e21a2a",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.io.sarg.TestSearchArgumentFactory.xml",
+          "sha256": "8912509638cb9d8dae0ff1e394471eaf5e6eea70a0fbb6e097fb919525d188f9",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.ql.util.TestJavaDataModel.xml",
+          "sha256": "f0a94d54150b9c8a728ec8652d8beec0400cafc2ec89a0e82671f1d42b8b3e7c",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.serde2.io.TestHiveDecimalWritable.xml",
+          "sha256": "fb9b14b3d22bbfa73e5872ef3a6ec8dc9170246dafdd517adec7cd2c559283b3",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hadoop.hive.serde2.io.TestHiveDecimalWritableVersion.xml",
+          "sha256": "7b4edb6fedd36025ad3b5bcd2f6552193ef2a811b14eaeb3dfeac68d13b1f8c1",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hive.common.util.TestBloomFilter.xml",
+          "sha256": "8cd3adddfda7503dc0f4c6a04e9367c7b2e858a9999260f0a3bcfd353436b047",
+          "tests": 22,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hive.common.util.TestBloomKFilter.xml",
+          "sha256": "b376d9601ebe91ee003fd42f55f0cac88c31d7dba04973a68afa14b8d04cd454",
+          "tests": 19,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hive.common.util.TestMurmur3.xml",
+          "sha256": "7205e094f6e207ddfcee4a1cdb1f7d734c0bb82a6c6c5fdf40f0d755ca87bccf",
+          "tests": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "storage-api/target/surefire-reports/TEST-org.apache.hive.common.util.TestTxnIdUtils.xml",
+          "sha256": "9293b3dc12236329180b2345b9059efd3cb2389992085476d5ebeaf1ff79144c",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "unexecuted_scopes": [
+        "requested run incomplete; unexecuted downstream tests remain unverified"
+      ],
+      "test_selector": null,
+      "qfile_selector": null,
+      "reactor_summary": [
+        "[INFO] Hive Storage API ................................... SUCCESS [01:19 min]",
+        "[INFO] Hive ............................................... SUCCESS [ 31.906 s]",
+        "[INFO] Hive Classifications ............................... SUCCESS [  7.093 s]",
+        "[INFO] Hive Shims Common .................................. SUCCESS [01:02 min]",
+        "[INFO] Hive Shims 0.23 .................................... SUCCESS [01:17 min]",
+        "[INFO] Hive Shims ......................................... SUCCESS [  3.501 s]",
+        "[INFO] Hive Standalone Metastore .......................... SUCCESS [  0.312 s]",
+        "[INFO] Hive Standalone Metastore Common Code .............. FAILURE [08:29 min]",
+        "[INFO] Hive Common ........................................ SKIPPED",
+        "[INFO] Hive Service RPC ................................... SKIPPED",
+        "[INFO] Hive Serde ......................................... SKIPPED",
+        "[INFO] Hive Metastore Client .............................. SKIPPED",
+        "[INFO] Hive Metastore Server .............................. SKIPPED",
+        "[INFO] Hive Metastore ..................................... SKIPPED",
+        "[INFO] Hive Vector-Code-Gen Utilities ..................... SKIPPED",
+        "[INFO] Hive Parser ........................................ SKIPPED",
+        "[INFO] Hive UDF ........................................... SKIPPED",
+        "[INFO] Hive Llap Common ................................... SKIPPED",
+        "[INFO] Hive Llap Client ................................... SKIPPED",
+        "[INFO] Hive Llap Tez ...................................... SKIPPED",
+        "[INFO] Hive Query Language ................................ SKIPPED",
+        "[INFO] Hive TestUtils ..................................... SKIPPED",
+        "[INFO] Hive Llap Server ................................... SKIPPED",
+        "[INFO] Hive HPL/SQL ....................................... SKIPPED",
+        "[INFO] Hive Service ....................................... SKIPPED",
+        "[INFO] Hive Accumulo Handler .............................. SKIPPED",
+        "[INFO] Hive JDBC .......................................... SKIPPED",
+        "[INFO] Hive Beeline ....................................... SKIPPED",
+        "[INFO] Hive CLI ........................................... SKIPPED",
+        "[INFO] Hive Contrib ....................................... SKIPPED",
+        "[INFO] Hive Druid Handler ................................. SKIPPED",
+        "[INFO] Hive HBase Handler ................................. SKIPPED",
+        "[INFO] Hive JDBC Handler .................................. SKIPPED",
+        "[INFO] Hive HCatalog ...................................... SKIPPED",
+        "[INFO] Hive HCatalog Core ................................. SKIPPED",
+        "[INFO] Hive HCatalog Pig Adapter .......................... SKIPPED",
+        "[INFO] Hive HCatalog Server Extensions .................... SKIPPED",
+        "[INFO] Hive HCatalog Webhcat Java Client .................. SKIPPED",
+        "[INFO] Hive HCatalog Webhcat .............................. SKIPPED",
+        "[INFO] Hive Streaming ..................................... SKIPPED",
+        "[INFO] Hive Llap External Client .......................... SKIPPED",
+        "[INFO] Hive Shims Aggregator .............................. SKIPPED",
+        "[INFO] Hive Kudu Handler .................................. SKIPPED",
+        "[INFO] Hive Iceberg Modules ............................... SKIPPED",
+        "[INFO] Patched Iceberg API ................................ SKIPPED",
+        "[INFO] Patched Iceberg Core ............................... SKIPPED",
+        "[INFO] Hive Iceberg Shading ............................... SKIPPED",
+        "[INFO] Hive Iceberg Catalog ............................... SKIPPED",
+        "[INFO] Hive Iceberg Handler ............................... SKIPPED",
+        "[INFO] Hive Kafka Storage Handler ......................... SKIPPED",
+        "[INFO] Hive Metastore REST Catalog ........................ SKIPPED",
+        "[INFO] Hive Packaging ..................................... SKIPPED",
+        "[INFO] Hive Metastore Tools ............................... SKIPPED",
+        "[INFO] Hive Metastore Tools common libraries .............. SKIPPED",
+        "[INFO] Hive metastore benchmarks .......................... SKIPPED",
+        "[INFO] Hive Metastore Packaging ........................... SKIPPED",
+        "[INFO] Hive Integration - Parent .......................... SKIPPED",
+        "[INFO] Hive Integration - Custom Serde .................... SKIPPED",
+        "[INFO] Hive Integration - Custom udfs ..................... SKIPPED",
+        "[INFO] Hive Integration - Custom UDFs - udf-classloader-util SKIPPED",
+        "[INFO] Hive Integration - Custom UDFs - udf-classloader-udf1 SKIPPED",
+        "[INFO] Hive Integration - Custom UDFs - udf-classloader-udf2 SKIPPED",
+        "[INFO] Hive Integration - Custom UDFs - udf-vectorized-badexample SKIPPED",
+        "[INFO] Hive Integration - HCatalog Unit Tests ............. SKIPPED",
+        "[INFO] Hive Integration - QFile Druid Tests ............... SKIPPED",
+        "[INFO] Hive Integration - Testing Utilities ............... SKIPPED",
+        "[INFO] Hive Integration - Unit Tests ...................... SKIPPED",
+        "[INFO] Hive Integration - Blobstore Tests ................. SKIPPED",
+        "[INFO] Hive Integration - Testing standalone jdbc ......... SKIPPED",
+        "[INFO] Hive Integration - Test Serde ...................... SKIPPED",
+        "[INFO] Hive Integration - QFile Tests ..................... SKIPPED",
+        "[INFO] Hive Integration - QFile Accumulo Tests ............ SKIPPED",
+        "[INFO] JMH benchmark: Hive ................................ SKIPPED",
+        "[INFO] Hive Integration - Unit Tests - Hadoop 2 ........... SKIPPED",
+        "[INFO] Hive Integration - Unit Tests with miniKdc ......... SKIPPED",
+        "[INFO] Hive Integration - QFile Kudu Tests ................ SKIPPED",
+        "[INFO] Hive Integration - QFile Iceberg Tests ............. SKIPPED",
+        "[INFO] Hive Iceberg Integration - Unit Tests .............. SKIPPED"
+      ],
+      "name": "itests-01",
+      "retained_report": "target/upstream-java/itests-01/report.json",
+      "failure_stage": "official Java testcase failure",
+      "failed_testcases": [
+        {
+          "class": "org.apache.hadoop.hive.metastore.utils.RetryTest",
+          "test": "testRetryFailureWithDelayMoreThanTimeout",
+          "kind": "failure"
+        }
+      ],
+      "reactor_module_statuses": {
+        "success": 7,
+        "failure": 1,
+        "skipped": 70
+      }
+    },
+    {
+      "status": "failed",
+      "mode": "itests",
+      "java_version": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+      "maven_version": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"6.6.87.2-microsoft-standard-wsl2\", arch: \"amd64\", family: \"unix\"",
+      "exit_code": 1,
+      "totals": {
+        "tests": 77,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 2
+      },
+      "seconds": 410.771,
+      "resource_limits": {
+        "maven_threads": 1,
+        "surefire_fork_count": 1,
+        "java_active_processors": 2,
+        "maven_heap_mb": 2048,
+        "timeout_seconds": 43200,
+        "test_heap": "unchanged upstream POM; storage-api uses 3 GiB"
+      },
+      "runner_sha256": "bf3329399b4e50b310a7c6110b51964f3a4f22b959458f36c45e4e02632ee85a",
+      "maven_log_sha256": "4394086cc04619649ee635b769fc8bba3017fd505728477d497f4c21d53250a7",
+      "xml_reports": [
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.common.IPStackUtilsTest.xml",
+          "sha256": "a3af9e143618629dbb2e32b0d7a75bd8b7397d661f3af0e0f57e12e71ebb4f53",
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.common.metrics.TestLegacyMetrics.xml",
+          "sha256": "28eab3cf0e92cb4f70a8592de549eaf5f9d17f379c6f266ee1eb8bb43ec733da",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.common.metrics.metrics2.TestCodahaleMetrics.xml",
+          "sha256": "da5b37b707153ac0241f8087884850ddae6d3870e5912254a23b5ed4720e06f9",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.common.metrics.metrics2.TestCodahaleReportersConf.xml",
+          "sha256": "ac9139f6b57bf0522f348b2574d86cc279e0e3f79a864db6fbe46d6d2f6979d9",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.common.metrics.metrics2.TestMetricVariableRatioGauge.xml",
+          "sha256": "3219f66129cd749c4e5defab52e9ce3a85c17067ccbb788315d9ecd03ab704e5",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.DigesterTest.xml",
+          "sha256": "cbfb88b812bba36ec18204afc947d67bb3d573c892537037c58f4346a532a7fe",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.PocExternalTest.xml",
+          "sha256": "0e9bb0d73a7d25d81c3fbcb157fa13744489573982d63e70d24fddec369771d7",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.PropertyManagerTest.xml",
+          "sha256": "8f3ef993296498fad9b5c8d95602708a33f736dba4d4998b1d3133a7f9f5658a",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.PropertyMapTest.xml",
+          "sha256": "c770f6a068d14136541bf47fd7cdf33c2d37afa3b10bffd862ddff8a7afde95a",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.PropertySchemaTest.xml",
+          "sha256": "d0d42bbe75d7cb85f617a8357f382dd3352ce7f0aa337ccce3baf00e6302d25e",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.PropertyTypeTest.xml",
+          "sha256": "34f00bff6b418e9270f6d1f8a12ed41916267fb4c1a1f24d14fbeec3a1934380",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.properties.SoftCacheTest.xml",
+          "sha256": "88ca56642c4fb03ca14acf0ba2de3bb91e9ab7c02fad6ab796cb515be040fb69",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.utils.RetryTest.xml",
+          "sha256": "e790484533555eb3d8cdd14f18dbcae7a3c1995796da3a28ebc18224ecc756c0",
+          "tests": 5,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "standalone-metastore/metastore-common/target/surefire-reports/TEST-org.apache.hadoop.hive.metastore.utils.TestMetastoreVersionInfo.xml",
+          "sha256": "67d27981068910cd45860b0ccce38e146018ea703a973a3fa16ebef0a9ce4172",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "unexecuted_scopes": [
+        "reactor modules preceding resume point were not rerun in this invocation",
+        "requested Maven run did not complete successfully; remaining tests unverified",
+        "requested run incomplete; unexecuted downstream tests remain unverified"
+      ],
+      "test_selector": null,
+      "qfile_selector": null,
+      "reactor_summary": [
+        "[INFO] Hive Standalone Metastore Common Code .............. FAILURE [06:16 min]",
+        "[INFO] Hive Common ........................................ SKIPPED",
+        "[INFO] Hive Service RPC ................................... SKIPPED",
+        "[INFO] Hive Serde ......................................... SKIPPED",
+        "[INFO] Hive Metastore Client .............................. SKIPPED",
+        "[INFO] Hive Metastore Server .............................. SKIPPED",
+        "[INFO] Hive Metastore ..................................... SKIPPED",
+        "[INFO] Hive Vector-Code-Gen Utilities ..................... SKIPPED",
+        "[INFO] Hive Parser ........................................ SKIPPED",
+        "[INFO] Hive UDF ........................................... SKIPPED",
+        "[INFO] Hive Llap Common ................................... SKIPPED",
+        "[INFO] Hive Llap Client ................................... SKIPPED",
+        "[INFO] Hive Llap Tez ...................................... SKIPPED",
+        "[INFO] Hive Query Language ................................ SKIPPED",
+        "[INFO] Hive TestUtils ..................................... SKIPPED",
+        "[INFO] Hive Llap Server ................................... SKIPPED",
+        "[INFO] Hive HPL/SQL ....................................... SKIPPED",
+        "[INFO] Hive Service ....................................... SKIPPED",
+        "[INFO] Hive Accumulo Handler .............................. SKIPPED",
+        "[INFO] Hive JDBC .......................................... SKIPPED",
+        "[INFO] Hive Beeline ....................................... SKIPPED",
+        "[INFO] Hive CLI ........................................... SKIPPED",
+        "[INFO] Hive Contrib ....................................... SKIPPED",
+        "[INFO] Hive Druid Handler ................................. SKIPPED",
+        "[INFO] Hive HBase Handler ................................. SKIPPED",
+        "[INFO] Hive JDBC Handler .................................. SKIPPED",
+        "[INFO] Hive HCatalog ...................................... SKIPPED",
+        "[INFO] Hive HCatalog Core ................................. SKIPPED",
+        "[INFO] Hive HCatalog Pig Adapter .......................... SKIPPED",
+        "[INFO] Hive HCatalog Server Extensions .................... SKIPPED",
+        "[INFO] Hive HCatalog Webhcat Java Client .................. SKIPPED",
+        "[INFO] Hive HCatalog Webhcat .............................. SKIPPED",
+        "[INFO] Hive Streaming ..................................... SKIPPED",
+        "[INFO] Hive Llap External Client .......................... SKIPPED",
+        "[INFO] Hive Shims Aggregator .............................. SKIPPED",
+        "[INFO] Hive Kudu Handler .................................. SKIPPED",
+        "[INFO] Hive Iceberg Modules ............................... SKIPPED",
+        "[INFO] Patched Iceberg API ................................ SKIPPED",
+        "[INFO] Patched Iceberg Core ............................... SKIPPED",
+        "[INFO] Hive Iceberg Shading ............................... SKIPPED",
+        "[INFO] Hive Iceberg Catalog ............................... SKIPPED",
+        "[INFO] Hive Iceberg Handler ............................... SKIPPED",
+        "[INFO] Hive Kafka Storage Handler ......................... SKIPPED",
+        "[INFO] Hive Metastore REST Catalog ........................ SKIPPED",
+        "[INFO] Hive Packaging ..................................... SKIPPED",
+        "[INFO] Hive Metastore Tools ............................... SKIPPED",
+        "[INFO] Hive Metastore Tools common libraries .............. SKIPPED",
+        "[INFO] Hive metastore benchmarks .......................... SKIPPED",
+        "[INFO] Hive Metastore Packaging ........................... SKIPPED",
+        "[INFO] Hive Integration - Parent .......................... SKIPPED",
+        "[INFO] Hive Integration - Custom Serde .................... SKIPPED",
+        "[INFO] Hive Integration - Custom udfs ..................... SKIPPED",
+        "[INFO] Hive Integration - Custom UDFs - udf-classloader-util SKIPPED",
+        "[INFO] Hive Integration - Custom UDFs - udf-classloader-udf1 SKIPPED",
+        "[INFO] Hive Integration - Custom UDFs - udf-classloader-udf2 SKIPPED",
+        "[INFO] Hive Integration - Custom UDFs - udf-vectorized-badexample SKIPPED",
+        "[INFO] Hive Integration - HCatalog Unit Tests ............. SKIPPED",
+        "[INFO] Hive Integration - QFile Druid Tests ............... SKIPPED",
+        "[INFO] Hive Integration - Testing Utilities ............... SKIPPED",
+        "[INFO] Hive Integration - Unit Tests ...................... SKIPPED",
+        "[INFO] Hive Integration - Blobstore Tests ................. SKIPPED",
+        "[INFO] Hive Integration - Testing standalone jdbc ......... SKIPPED",
+        "[INFO] Hive Integration - Test Serde ...................... SKIPPED",
+        "[INFO] Hive Integration - QFile Tests ..................... SKIPPED",
+        "[INFO] Hive Integration - QFile Accumulo Tests ............ SKIPPED",
+        "[INFO] JMH benchmark: Hive ................................ SKIPPED",
+        "[INFO] Hive Integration - Unit Tests - Hadoop 2 ........... SKIPPED",
+        "[INFO] Hive Integration - Unit Tests with miniKdc ......... SKIPPED",
+        "[INFO] Hive Integration - QFile Kudu Tests ................ SKIPPED",
+        "[INFO] Hive Integration - QFile Iceberg Tests ............. SKIPPED",
+        "[INFO] Hive Iceberg Integration - Unit Tests .............. SKIPPED"
+      ],
+      "resume_from": ":hive-standalone-metastore-common",
+      "name": "itests-02",
+      "retained_report": "target/upstream-java/itests-02/report.json",
+      "failure_stage": "official Java testcase failure",
+      "failed_testcases": [
+        {
+          "class": "org.apache.hadoop.hive.metastore.utils.RetryTest",
+          "test": "testRetryFailureWithDelayMoreThanTimeout",
+          "kind": "failure"
+        }
+      ],
+      "reactor_module_statuses": {
+        "success": 0,
+        "failure": 1,
+        "skipped": 70
+      }
+    }
+  ],
+  "reproduced_test_failures": [
+    {
+      "class": "org.apache.hadoop.hive.metastore.utils.RetryTest",
+      "test": "testRetryFailureWithDelayMoreThanTimeout",
+      "runs": [
+        "itests-01",
+        "itests-02"
+      ]
+    }
+  ]
+}

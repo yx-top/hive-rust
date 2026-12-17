@@ -1,0 +1,53 @@
+# Rust builds, downloaded upstream sources and local test runs
+target/
+/dist/
+*.rs.bk
+*.profraw
+*.profdata
+
+# Python tools
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# Local warehouse, catalog, journals, backups and logs
+/warehouse/
+/metastore.json
+/metastore.json.lock
+/metastore.json.managed-journal.json
+/metastore.json.tmp.*
+/metastore.json.managed-journal.json.tmp.*
+/metastore_db/
+/backups/
+/logs/
+*.log
+/*-audit.jsonl
+/audit.jsonl
+
+# Private configuration, deployment credentials and Kerberos tickets
+.env
+.env.*
+!.env.example
+!.env.sample
+/deploy/tls/
+/deploy/secrets/
+/secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keytab
+krb5cc*
+
+# Editor and OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp

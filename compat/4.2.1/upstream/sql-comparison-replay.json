@@ -1,0 +1,1961 @@
+{
+  "format_version": 2,
+  "mode": "local_rust_saved_hive_replay",
+  "target_hive_version": "4.2.1",
+  "status": "passed",
+  "started_utc": "2026-12-17T08:41:34.683241+00:00",
+  "row_encoding": "Each row is JSON text of [type,value] cells; numeric values are exact normalized decimal strings.",
+  "type_comparison": "Exact PyHive column type equality is required; value equality normalizes numeric widths.",
+  "statement_timeout_seconds": 60,
+  "dataset": {
+    "manifest_sha256": "184111c3f819a7f41b89ce518aed49073a734178600c4d3c5c2db21b8dcdb63d",
+    "rows": 10000,
+    "files": [
+      {
+        "role": "dimension",
+        "bytes": 822,
+        "sha256": "e700cbef4a7cbc45afa6170168fb46c11b8358358918ada97c7df1ad4584eb04"
+      },
+      {
+        "role": "fact",
+        "bytes": 206530,
+        "sha256": "4ef71a747eb05a798f35d072cd3b9dc52a337cf97011ebc0eb4c3a070dabc42c"
+      }
+    ],
+    "reference_content_verified": true,
+    "reference_manifest_identical": false
+  },
+  "source_report_sha256": "df4ed3be42dce36819d1c35b3dcfb2cf86b32eb1253097506c65c74b6e1d4f2e",
+  "dataset_proof": {
+    "sha256": "c88bd1b17eb0fab3350789c721e3ed34bee874fcfbd3497b1068da60adc85c4a",
+    "files": [
+      {
+        "role": "dimension",
+        "bytes": 822,
+        "sha256": "e700cbef4a7cbc45afa6170168fb46c11b8358358918ada97c7df1ad4584eb04"
+      },
+      {
+        "role": "fact",
+        "bytes": 206530,
+        "sha256": "4ef71a747eb05a798f35d072cd3b9dc52a337cf97011ebc0eb4c3a070dabc42c"
+      }
+    ],
+    "reference_manifest_sha256": "e19d25652641e098b2be458e4e428e7affa4640ce230843d9b03a287ef3740c9"
+  },
+  "dataset_limitation": "Local files and manifest are hashed before/after execution. Matching reference manifest or explicit dataset proof binds original content; relocation alone cannot establish original reference file hashes.",
+  "cases": [
+    {
+      "name": "constants",
+      "sql": "SELECT 1, -2, 'hello'",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"1\"],[\"number\",\"-2\"],[\"string\",\"hello\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "INT_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"1\"],[\"number\",\"-2\"],[\"string\",\"hello\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "INT_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT 1, -2, 'hello'",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "null",
+      "sql": "SELECT NULL, CAST(NULL AS INT), CAST(NULL AS STRING)",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"null\"],[\"null\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "NULL_TYPE",
+            "INT_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"null\"],[\"null\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "NULL_TYPE",
+            "INT_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT NULL, CAST(NULL AS INT), CAST(NULL AS STRING)",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "booleans",
+      "sql": "SELECT TRUE, FALSE, NOT TRUE",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"boolean\",true],[\"boolean\",false],[\"boolean\",false]]"
+          ],
+          "column_types": [
+            "BOOLEAN_TYPE",
+            "BOOLEAN_TYPE",
+            "BOOLEAN_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"boolean\",true],[\"boolean\",false],[\"boolean\",false]]"
+          ],
+          "column_types": [
+            "BOOLEAN_TYPE",
+            "BOOLEAN_TYPE",
+            "BOOLEAN_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT TRUE, FALSE, NOT TRUE",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "precedence",
+      "sql": "SELECT 2 + 3 * 4, (2 + 3) * 4",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"14\"],[\"number\",\"20\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "INT_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"14\"],[\"number\",\"20\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "INT_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT 2 + 3 * 4, (2 + 3) * 4",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "division",
+      "sql": "SELECT 7 / 2, 1.0 / 0.0",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"3.5\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "DOUBLE_TYPE",
+            "DECIMAL_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"3.5\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "DOUBLE_TYPE",
+            "DECIMAL_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT 7 / 2, 1.0 / 0.0",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "modulo",
+      "sql": "SELECT 7 % 3, -7 % 3",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"1\"],[\"number\",\"-1\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "INT_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"1\"],[\"number\",\"-1\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "INT_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT 7 % 3, -7 % 3",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "unary",
+      "sql": "SELECT -(-3), +4",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"3\"],[\"number\",\"4\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "INT_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"3\"],[\"number\",\"4\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "INT_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT -(-3), +4",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "cast_integer",
+      "sql": "SELECT CAST('42' AS INT), CAST(3.9 AS BIGINT)",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"42\"],[\"number\",\"3\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"42\"],[\"number\",\"3\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT CAST('42' AS INT), CAST(3.9 AS BIGINT)",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "cast_invalid",
+      "sql": "SELECT CAST('invalid' AS INT), CAST('' AS DOUBLE)",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"null\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "DOUBLE_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"null\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "DOUBLE_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT CAST('invalid' AS INT), CAST('' AS DOUBLE)",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "cast_double",
+      "sql": "SELECT CAST('2.5' AS DOUBLE), CAST(3 AS FLOAT)",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"2.5\"],[\"number\",\"3\"]]"
+          ],
+          "column_types": [
+            "DOUBLE_TYPE",
+            "FLOAT_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"2.5\"],[\"number\",\"3\"]]"
+          ],
+          "column_types": [
+            "DOUBLE_TYPE",
+            "FLOAT_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT CAST('2.5' AS DOUBLE), CAST(3 AS FLOAT)",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "cast_string",
+      "sql": "SELECT CAST(42 AS STRING), CAST(TRUE AS STRING)",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"string\",\"42\"],[\"string\",\"TRUE\"]]"
+          ],
+          "column_types": [
+            "STRING_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"string\",\"42\"],[\"string\",\"TRUE\"]]"
+          ],
+          "column_types": [
+            "STRING_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT CAST(42 AS STRING), CAST(TRUE AS STRING)",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "cast_boolean",
+      "sql": "SELECT CAST(0 AS BOOLEAN), CAST(2 AS BOOLEAN)",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"boolean\",false],[\"boolean\",true]]"
+          ],
+          "column_types": [
+            "BOOLEAN_TYPE",
+            "BOOLEAN_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"boolean\",false],[\"boolean\",true]]"
+          ],
+          "column_types": [
+            "BOOLEAN_TYPE",
+            "BOOLEAN_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT CAST(0 AS BOOLEAN), CAST(2 AS BOOLEAN)",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "case_conversion",
+      "sql": "SELECT LOWER('AbC'), UPPER('xYz')",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"string\",\"abc\"],[\"string\",\"XYZ\"]]"
+          ],
+          "column_types": [
+            "STRING_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"string\",\"abc\"],[\"string\",\"XYZ\"]]"
+          ],
+          "column_types": [
+            "STRING_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT LOWER('AbC'), UPPER('xYz')",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "string_length_concat",
+      "sql": "SELECT LENGTH('abc'), CONCAT('a', 'b')",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"3\"],[\"string\",\"ab\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"3\"],[\"string\",\"ab\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT LENGTH('abc'), CONCAT('a', 'b')",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "substring",
+      "sql": "SELECT SUBSTR('abcdef', 2, 3)",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"string\",\"bcd\"]]"
+          ],
+          "column_types": [
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"string\",\"bcd\"]]"
+          ],
+          "column_types": [
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT SUBSTR('abcdef', 2, 3)",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "trim",
+      "sql": "SELECT TRIM('  a  ')",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"string\",\"a\"]]"
+          ],
+          "column_types": [
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"string\",\"a\"]]"
+          ],
+          "column_types": [
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT TRIM('  a  ')",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "coalesce",
+      "sql": "SELECT COALESCE(NULL, 4), COALESCE(NULL, NULL)",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"4\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "NULL_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"4\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "NULL_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT COALESCE(NULL, 4), COALESCE(NULL, NULL)",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "numeric_functions",
+      "sql": "SELECT ABS(-5), ROUND(2.25, 1)",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"5\"],[\"number\",\"2.3\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "DECIMAL_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"5\"],[\"number\",\"2.3\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "DECIMAL_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT ABS(-5), ROUND(2.25, 1)",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "null_arithmetic",
+      "sql": "SELECT 1 + CAST(NULL AS INT), CONCAT('a', CAST(NULL AS STRING))",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"null\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"null\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT 1 + CAST(NULL AS INT), CONCAT('a', CAST(NULL AS STRING))",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "three_valued_logic",
+      "sql": "SELECT TRUE AND CAST(NULL AS BOOLEAN), FALSE AND CAST(NULL AS BOOLEAN), TRUE OR CAST(NULL AS BOOLEAN)",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"null\"],[\"boolean\",false],[\"boolean\",true]]"
+          ],
+          "column_types": [
+            "BOOLEAN_TYPE",
+            "BOOLEAN_TYPE",
+            "BOOLEAN_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"null\"],[\"boolean\",false],[\"boolean\",true]]"
+          ],
+          "column_types": [
+            "BOOLEAN_TYPE",
+            "BOOLEAN_TYPE",
+            "BOOLEAN_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT TRUE AND CAST(NULL AS BOOLEAN), FALSE AND CAST(NULL AS BOOLEAN), TRUE OR CAST(NULL AS BOOLEAN)",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "distinct",
+      "sql": "SELECT DISTINCT bucket_id FROM hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact WHERE item_id < 64",
+      "expected": "success",
+      "ordered": false,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 64,
+          "rows": [
+            "[[\"number\",\"0\"]]",
+            "[[\"number\",\"1\"]]",
+            "[[\"number\",\"2\"]]",
+            "[[\"number\",\"3\"]]",
+            "[[\"number\",\"4\"]]",
+            "[[\"number\",\"5\"]]",
+            "[[\"number\",\"6\"]]",
+            "[[\"number\",\"7\"]]",
+            "[[\"number\",\"8\"]]",
+            "[[\"number\",\"9\"]]",
+            "[[\"number\",\"10\"]]",
+            "[[\"number\",\"11\"]]",
+            "[[\"number\",\"12\"]]",
+            "[[\"number\",\"13\"]]",
+            "[[\"number\",\"14\"]]",
+            "[[\"number\",\"15\"]]",
+            "[[\"number\",\"16\"]]",
+            "[[\"number\",\"17\"]]",
+            "[[\"number\",\"18\"]]",
+            "[[\"number\",\"19\"]]",
+            "[[\"number\",\"20\"]]",
+            "[[\"number\",\"21\"]]",
+            "[[\"number\",\"22\"]]",
+            "[[\"number\",\"23\"]]",
+            "[[\"number\",\"24\"]]",
+            "[[\"number\",\"25\"]]",
+            "[[\"number\",\"26\"]]",
+            "[[\"number\",\"27\"]]",
+            "[[\"number\",\"28\"]]",
+            "[[\"number\",\"29\"]]",
+            "[[\"number\",\"30\"]]",
+            "[[\"number\",\"31\"]]",
+            "[[\"number\",\"32\"]]",
+            "[[\"number\",\"33\"]]",
+            "[[\"number\",\"34\"]]",
+            "[[\"number\",\"35\"]]",
+            "[[\"number\",\"36\"]]",
+            "[[\"number\",\"37\"]]",
+            "[[\"number\",\"38\"]]",
+            "[[\"number\",\"39\"]]",
+            "[[\"number\",\"40\"]]",
+            "[[\"number\",\"41\"]]",
+            "[[\"number\",\"42\"]]",
+            "[[\"number\",\"43\"]]",
+            "[[\"number\",\"44\"]]",
+            "[[\"number\",\"45\"]]",
+            "[[\"number\",\"46\"]]",
+            "[[\"number\",\"47\"]]",
+            "[[\"number\",\"48\"]]",
+            "[[\"number\",\"49\"]]",
+            "[[\"number\",\"50\"]]",
+            "[[\"number\",\"51\"]]",
+            "[[\"number\",\"52\"]]",
+            "[[\"number\",\"53\"]]",
+            "[[\"number\",\"54\"]]",
+            "[[\"number\",\"55\"]]",
+            "[[\"number\",\"56\"]]",
+            "[[\"number\",\"57\"]]",
+            "[[\"number\",\"58\"]]",
+            "[[\"number\",\"59\"]]",
+            "[[\"number\",\"60\"]]",
+            "[[\"number\",\"61\"]]",
+            "[[\"number\",\"62\"]]",
+            "[[\"number\",\"63\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 64,
+          "rows": [
+            "[[\"number\",\"0\"]]",
+            "[[\"number\",\"1\"]]",
+            "[[\"number\",\"2\"]]",
+            "[[\"number\",\"3\"]]",
+            "[[\"number\",\"4\"]]",
+            "[[\"number\",\"5\"]]",
+            "[[\"number\",\"6\"]]",
+            "[[\"number\",\"7\"]]",
+            "[[\"number\",\"8\"]]",
+            "[[\"number\",\"9\"]]",
+            "[[\"number\",\"10\"]]",
+            "[[\"number\",\"11\"]]",
+            "[[\"number\",\"12\"]]",
+            "[[\"number\",\"13\"]]",
+            "[[\"number\",\"14\"]]",
+            "[[\"number\",\"15\"]]",
+            "[[\"number\",\"16\"]]",
+            "[[\"number\",\"17\"]]",
+            "[[\"number\",\"18\"]]",
+            "[[\"number\",\"19\"]]",
+            "[[\"number\",\"20\"]]",
+            "[[\"number\",\"21\"]]",
+            "[[\"number\",\"22\"]]",
+            "[[\"number\",\"23\"]]",
+            "[[\"number\",\"24\"]]",
+            "[[\"number\",\"25\"]]",
+            "[[\"number\",\"26\"]]",
+            "[[\"number\",\"27\"]]",
+            "[[\"number\",\"28\"]]",
+            "[[\"number\",\"29\"]]",
+            "[[\"number\",\"30\"]]",
+            "[[\"number\",\"31\"]]",
+            "[[\"number\",\"32\"]]",
+            "[[\"number\",\"33\"]]",
+            "[[\"number\",\"34\"]]",
+            "[[\"number\",\"35\"]]",
+            "[[\"number\",\"36\"]]",
+            "[[\"number\",\"37\"]]",
+            "[[\"number\",\"38\"]]",
+            "[[\"number\",\"39\"]]",
+            "[[\"number\",\"40\"]]",
+            "[[\"number\",\"41\"]]",
+            "[[\"number\",\"42\"]]",
+            "[[\"number\",\"43\"]]",
+            "[[\"number\",\"44\"]]",
+            "[[\"number\",\"45\"]]",
+            "[[\"number\",\"46\"]]",
+            "[[\"number\",\"47\"]]",
+            "[[\"number\",\"48\"]]",
+            "[[\"number\",\"49\"]]",
+            "[[\"number\",\"50\"]]",
+            "[[\"number\",\"51\"]]",
+            "[[\"number\",\"52\"]]",
+            "[[\"number\",\"53\"]]",
+            "[[\"number\",\"54\"]]",
+            "[[\"number\",\"55\"]]",
+            "[[\"number\",\"56\"]]",
+            "[[\"number\",\"57\"]]",
+            "[[\"number\",\"58\"]]",
+            "[[\"number\",\"59\"]]",
+            "[[\"number\",\"60\"]]",
+            "[[\"number\",\"61\"]]",
+            "[[\"number\",\"62\"]]",
+            "[[\"number\",\"63\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT DISTINCT bucket_id FROM hcmp_5aabfcdb3e334cd9982521a99704a92d_fact WHERE item_id < 64",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "where",
+      "sql": "SELECT item_id, amount FROM hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact WHERE item_id < 8 AND (bucket_id = 1 OR amount < 0) ORDER BY item_id",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 7,
+          "rows": [
+            "[[\"number\",\"0\"],[\"number\",\"-250\"]]",
+            "[[\"number\",\"1\"],[\"number\",\"-213\"]]",
+            "[[\"number\",\"2\"],[\"number\",\"-176\"]]",
+            "[[\"number\",\"3\"],[\"number\",\"-139\"]]",
+            "[[\"number\",\"4\"],[\"number\",\"-102\"]]",
+            "[[\"number\",\"5\"],[\"number\",\"-65\"]]",
+            "[[\"number\",\"6\"],[\"number\",\"-28\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 7,
+          "rows": [
+            "[[\"number\",\"0\"],[\"number\",\"-250\"]]",
+            "[[\"number\",\"1\"],[\"number\",\"-213\"]]",
+            "[[\"number\",\"2\"],[\"number\",\"-176\"]]",
+            "[[\"number\",\"3\"],[\"number\",\"-139\"]]",
+            "[[\"number\",\"4\"],[\"number\",\"-102\"]]",
+            "[[\"number\",\"5\"],[\"number\",\"-65\"]]",
+            "[[\"number\",\"6\"],[\"number\",\"-28\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT item_id, amount FROM hcmp_5aabfcdb3e334cd9982521a99704a92d_fact WHERE item_id < 8 AND (bucket_id = 1 OR amount < 0) ORDER BY item_id",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "group_count",
+      "sql": "SELECT bucket_id, COUNT(*), SUM(amount) FROM hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact WHERE item_id < 128 GROUP BY bucket_id",
+      "expected": "success",
+      "ordered": false,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 64,
+          "rows": [
+            "[[\"number\",\"0\"],[\"number\",\"2\"],[\"number\",\"-132\"]]",
+            "[[\"number\",\"1\"],[\"number\",\"2\"],[\"number\",\"-58\"]]",
+            "[[\"number\",\"2\"],[\"number\",\"2\"],[\"number\",\"16\"]]",
+            "[[\"number\",\"3\"],[\"number\",\"2\"],[\"number\",\"90\"]]",
+            "[[\"number\",\"4\"],[\"number\",\"2\"],[\"number\",\"164\"]]",
+            "[[\"number\",\"5\"],[\"number\",\"2\"],[\"number\",\"238\"]]",
+            "[[\"number\",\"6\"],[\"number\",\"2\"],[\"number\",\"312\"]]",
+            "[[\"number\",\"7\"],[\"number\",\"2\"],[\"number\",\"386\"]]",
+            "[[\"number\",\"8\"],[\"number\",\"2\"],[\"number\",\"460\"]]",
+            "[[\"number\",\"9\"],[\"number\",\"2\"],[\"number\",\"534\"]]",
+            "[[\"number\",\"10\"],[\"number\",\"2\"],[\"number\",\"608\"]]",
+            "[[\"number\",\"11\"],[\"number\",\"2\"],[\"number\",\"682\"]]",
+            "[[\"number\",\"12\"],[\"number\",\"2\"],[\"number\",\"756\"]]",
+            "[[\"number\",\"13\"],[\"number\",\"2\"],[\"number\",\"830\"]]",
+            "[[\"number\",\"14\"],[\"number\",\"2\"],[\"number\",\"904\"]]",
+            "[[\"number\",\"15\"],[\"number\",\"2\"],[\"number\",\"978\"]]",
+            "[[\"number\",\"16\"],[\"number\",\"2\"],[\"number\",\"1052\"]]",
+            "[[\"number\",\"17\"],[\"number\",\"2\"],[\"number\",\"1126\"]]",
+            "[[\"number\",\"18\"],[\"number\",\"2\"],[\"number\",\"200\"]]",
+            "[[\"number\",\"19\"],[\"number\",\"2\"],[\"number\",\"274\"]]",
+            "[[\"number\",\"20\"],[\"number\",\"2\"],[\"number\",\"348\"]]",
+            "[[\"number\",\"21\"],[\"number\",\"2\"],[\"number\",\"422\"]]",
+            "[[\"number\",\"22\"],[\"number\",\"2\"],[\"number\",\"496\"]]",
+            "[[\"number\",\"23\"],[\"number\",\"2\"],[\"number\",\"570\"]]",
+            "[[\"number\",\"24\"],[\"number\",\"2\"],[\"number\",\"644\"]]",
+            "[[\"number\",\"25\"],[\"number\",\"2\"],[\"number\",\"718\"]]",
+            "[[\"number\",\"26\"],[\"number\",\"2\"],[\"number\",\"792\"]]",
+            "[[\"number\",\"27\"],[\"number\",\"2\"],[\"number\",\"866\"]]",
+            "[[\"number\",\"28\"],[\"number\",\"2\"],[\"number\",\"-60\"]]",
+            "[[\"number\",\"29\"],[\"number\",\"2\"],[\"number\",\"14\"]]",
+            "[[\"number\",\"30\"],[\"number\",\"2\"],[\"number\",\"88\"]]",
+            "[[\"number\",\"31\"],[\"number\",\"2\"],[\"number\",\"162\"]]",
+            "[[\"number\",\"32\"],[\"number\",\"2\"],[\"number\",\"236\"]]",
+            "[[\"number\",\"33\"],[\"number\",\"2\"],[\"number\",\"310\"]]",
+            "[[\"number\",\"34\"],[\"number\",\"2\"],[\"number\",\"384\"]]",
+            "[[\"number\",\"35\"],[\"number\",\"2\"],[\"number\",\"458\"]]",
+            "[[\"number\",\"36\"],[\"number\",\"2\"],[\"number\",\"532\"]]",
+            "[[\"number\",\"37\"],[\"number\",\"2\"],[\"number\",\"606\"]]",
+            "[[\"number\",\"38\"],[\"number\",\"2\"],[\"number\",\"680\"]]",
+            "[[\"number\",\"39\"],[\"number\",\"2\"],[\"number\",\"754\"]]",
+            "[[\"number\",\"40\"],[\"number\",\"2\"],[\"number\",\"828\"]]",
+            "[[\"number\",\"41\"],[\"number\",\"2\"],[\"number\",\"902\"]]",
+            "[[\"number\",\"42\"],[\"number\",\"2\"],[\"number\",\"976\"]]",
+            "[[\"number\",\"43\"],[\"number\",\"2\"],[\"number\",\"1050\"]]",
+            "[[\"number\",\"44\"],[\"number\",\"2\"],[\"number\",\"1124\"]]",
+            "[[\"number\",\"45\"],[\"number\",\"2\"],[\"number\",\"198\"]]",
+            "[[\"number\",\"46\"],[\"number\",\"2\"],[\"number\",\"272\"]]",
+            "[[\"number\",\"47\"],[\"number\",\"2\"],[\"number\",\"346\"]]",
+            "[[\"number\",\"48\"],[\"number\",\"2\"],[\"number\",\"420\"]]",
+            "[[\"number\",\"49\"],[\"number\",\"2\"],[\"number\",\"494\"]]",
+            "[[\"number\",\"50\"],[\"number\",\"2\"],[\"number\",\"568\"]]",
+            "[[\"number\",\"51\"],[\"number\",\"2\"],[\"number\",\"642\"]]",
+            "[[\"number\",\"52\"],[\"number\",\"2\"],[\"number\",\"716\"]]",
+            "[[\"number\",\"53\"],[\"number\",\"2\"],[\"number\",\"790\"]]",
+            "[[\"number\",\"54\"],[\"number\",\"2\"],[\"number\",\"864\"]]",
+            "[[\"number\",\"55\"],[\"number\",\"2\"],[\"number\",\"-62\"]]",
+            "[[\"number\",\"56\"],[\"number\",\"2\"],[\"number\",\"12\"]]",
+            "[[\"number\",\"57\"],[\"number\",\"2\"],[\"number\",\"86\"]]",
+            "[[\"number\",\"58\"],[\"number\",\"2\"],[\"number\",\"160\"]]",
+            "[[\"number\",\"59\"],[\"number\",\"2\"],[\"number\",\"234\"]]",
+            "[[\"number\",\"60\"],[\"number\",\"2\"],[\"number\",\"308\"]]",
+            "[[\"number\",\"61\"],[\"number\",\"2\"],[\"number\",\"382\"]]",
+            "[[\"number\",\"62\"],[\"number\",\"2\"],[\"number\",\"456\"]]",
+            "[[\"number\",\"63\"],[\"number\",\"2\"],[\"number\",\"530\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "BIGINT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 64,
+          "rows": [
+            "[[\"number\",\"0\"],[\"number\",\"2\"],[\"number\",\"-132\"]]",
+            "[[\"number\",\"1\"],[\"number\",\"2\"],[\"number\",\"-58\"]]",
+            "[[\"number\",\"2\"],[\"number\",\"2\"],[\"number\",\"16\"]]",
+            "[[\"number\",\"3\"],[\"number\",\"2\"],[\"number\",\"90\"]]",
+            "[[\"number\",\"4\"],[\"number\",\"2\"],[\"number\",\"164\"]]",
+            "[[\"number\",\"5\"],[\"number\",\"2\"],[\"number\",\"238\"]]",
+            "[[\"number\",\"6\"],[\"number\",\"2\"],[\"number\",\"312\"]]",
+            "[[\"number\",\"7\"],[\"number\",\"2\"],[\"number\",\"386\"]]",
+            "[[\"number\",\"8\"],[\"number\",\"2\"],[\"number\",\"460\"]]",
+            "[[\"number\",\"9\"],[\"number\",\"2\"],[\"number\",\"534\"]]",
+            "[[\"number\",\"10\"],[\"number\",\"2\"],[\"number\",\"608\"]]",
+            "[[\"number\",\"11\"],[\"number\",\"2\"],[\"number\",\"682\"]]",
+            "[[\"number\",\"12\"],[\"number\",\"2\"],[\"number\",\"756\"]]",
+            "[[\"number\",\"13\"],[\"number\",\"2\"],[\"number\",\"830\"]]",
+            "[[\"number\",\"14\"],[\"number\",\"2\"],[\"number\",\"904\"]]",
+            "[[\"number\",\"15\"],[\"number\",\"2\"],[\"number\",\"978\"]]",
+            "[[\"number\",\"16\"],[\"number\",\"2\"],[\"number\",\"1052\"]]",
+            "[[\"number\",\"17\"],[\"number\",\"2\"],[\"number\",\"1126\"]]",
+            "[[\"number\",\"18\"],[\"number\",\"2\"],[\"number\",\"200\"]]",
+            "[[\"number\",\"19\"],[\"number\",\"2\"],[\"number\",\"274\"]]",
+            "[[\"number\",\"20\"],[\"number\",\"2\"],[\"number\",\"348\"]]",
+            "[[\"number\",\"21\"],[\"number\",\"2\"],[\"number\",\"422\"]]",
+            "[[\"number\",\"22\"],[\"number\",\"2\"],[\"number\",\"496\"]]",
+            "[[\"number\",\"23\"],[\"number\",\"2\"],[\"number\",\"570\"]]",
+            "[[\"number\",\"24\"],[\"number\",\"2\"],[\"number\",\"644\"]]",
+            "[[\"number\",\"25\"],[\"number\",\"2\"],[\"number\",\"718\"]]",
+            "[[\"number\",\"26\"],[\"number\",\"2\"],[\"number\",\"792\"]]",
+            "[[\"number\",\"27\"],[\"number\",\"2\"],[\"number\",\"866\"]]",
+            "[[\"number\",\"28\"],[\"number\",\"2\"],[\"number\",\"-60\"]]",
+            "[[\"number\",\"29\"],[\"number\",\"2\"],[\"number\",\"14\"]]",
+            "[[\"number\",\"30\"],[\"number\",\"2\"],[\"number\",\"88\"]]",
+            "[[\"number\",\"31\"],[\"number\",\"2\"],[\"number\",\"162\"]]",
+            "[[\"number\",\"32\"],[\"number\",\"2\"],[\"number\",\"236\"]]",
+            "[[\"number\",\"33\"],[\"number\",\"2\"],[\"number\",\"310\"]]",
+            "[[\"number\",\"34\"],[\"number\",\"2\"],[\"number\",\"384\"]]",
+            "[[\"number\",\"35\"],[\"number\",\"2\"],[\"number\",\"458\"]]",
+            "[[\"number\",\"36\"],[\"number\",\"2\"],[\"number\",\"532\"]]",
+            "[[\"number\",\"37\"],[\"number\",\"2\"],[\"number\",\"606\"]]",
+            "[[\"number\",\"38\"],[\"number\",\"2\"],[\"number\",\"680\"]]",
+            "[[\"number\",\"39\"],[\"number\",\"2\"],[\"number\",\"754\"]]",
+            "[[\"number\",\"40\"],[\"number\",\"2\"],[\"number\",\"828\"]]",
+            "[[\"number\",\"41\"],[\"number\",\"2\"],[\"number\",\"902\"]]",
+            "[[\"number\",\"42\"],[\"number\",\"2\"],[\"number\",\"976\"]]",
+            "[[\"number\",\"43\"],[\"number\",\"2\"],[\"number\",\"1050\"]]",
+            "[[\"number\",\"44\"],[\"number\",\"2\"],[\"number\",\"1124\"]]",
+            "[[\"number\",\"45\"],[\"number\",\"2\"],[\"number\",\"198\"]]",
+            "[[\"number\",\"46\"],[\"number\",\"2\"],[\"number\",\"272\"]]",
+            "[[\"number\",\"47\"],[\"number\",\"2\"],[\"number\",\"346\"]]",
+            "[[\"number\",\"48\"],[\"number\",\"2\"],[\"number\",\"420\"]]",
+            "[[\"number\",\"49\"],[\"number\",\"2\"],[\"number\",\"494\"]]",
+            "[[\"number\",\"50\"],[\"number\",\"2\"],[\"number\",\"568\"]]",
+            "[[\"number\",\"51\"],[\"number\",\"2\"],[\"number\",\"642\"]]",
+            "[[\"number\",\"52\"],[\"number\",\"2\"],[\"number\",\"716\"]]",
+            "[[\"number\",\"53\"],[\"number\",\"2\"],[\"number\",\"790\"]]",
+            "[[\"number\",\"54\"],[\"number\",\"2\"],[\"number\",\"864\"]]",
+            "[[\"number\",\"55\"],[\"number\",\"2\"],[\"number\",\"-62\"]]",
+            "[[\"number\",\"56\"],[\"number\",\"2\"],[\"number\",\"12\"]]",
+            "[[\"number\",\"57\"],[\"number\",\"2\"],[\"number\",\"86\"]]",
+            "[[\"number\",\"58\"],[\"number\",\"2\"],[\"number\",\"160\"]]",
+            "[[\"number\",\"59\"],[\"number\",\"2\"],[\"number\",\"234\"]]",
+            "[[\"number\",\"60\"],[\"number\",\"2\"],[\"number\",\"308\"]]",
+            "[[\"number\",\"61\"],[\"number\",\"2\"],[\"number\",\"382\"]]",
+            "[[\"number\",\"62\"],[\"number\",\"2\"],[\"number\",\"456\"]]",
+            "[[\"number\",\"63\"],[\"number\",\"2\"],[\"number\",\"530\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "BIGINT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT bucket_id, COUNT(*), SUM(amount) FROM hcmp_5aabfcdb3e334cd9982521a99704a92d_fact WHERE item_id < 128 GROUP BY bucket_id",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "count_distinct",
+      "sql": "SELECT COUNT(DISTINCT bucket_id), COUNT(amount) FROM hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact",
+      "expected": "success",
+      "ordered": false,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"64\"],[\"number\",\"10000\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"64\"],[\"number\",\"10000\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT COUNT(DISTINCT bucket_id), COUNT(amount) FROM hcmp_5aabfcdb3e334cd9982521a99704a92d_fact",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "having",
+      "sql": "SELECT bucket_id, COUNT(*) AS n FROM hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact WHERE item_id < 128 GROUP BY bucket_id HAVING COUNT(*) > 1",
+      "expected": "success",
+      "ordered": false,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 64,
+          "rows": [
+            "[[\"number\",\"0\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"1\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"2\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"3\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"4\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"5\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"6\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"7\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"8\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"9\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"10\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"11\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"12\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"13\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"14\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"15\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"16\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"17\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"18\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"19\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"20\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"21\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"22\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"23\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"24\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"25\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"26\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"27\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"28\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"29\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"30\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"31\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"32\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"33\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"34\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"35\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"36\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"37\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"38\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"39\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"40\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"41\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"42\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"43\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"44\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"45\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"46\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"47\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"48\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"49\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"50\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"51\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"52\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"53\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"54\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"55\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"56\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"57\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"58\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"59\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"60\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"61\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"62\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"63\"],[\"number\",\"2\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 64,
+          "rows": [
+            "[[\"number\",\"0\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"1\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"2\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"3\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"4\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"5\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"6\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"7\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"8\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"9\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"10\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"11\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"12\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"13\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"14\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"15\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"16\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"17\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"18\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"19\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"20\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"21\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"22\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"23\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"24\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"25\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"26\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"27\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"28\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"29\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"30\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"31\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"32\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"33\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"34\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"35\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"36\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"37\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"38\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"39\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"40\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"41\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"42\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"43\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"44\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"45\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"46\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"47\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"48\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"49\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"50\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"51\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"52\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"53\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"54\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"55\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"56\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"57\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"58\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"59\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"60\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"61\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"62\"],[\"number\",\"2\"]]",
+            "[[\"number\",\"63\"],[\"number\",\"2\"]]"
+          ],
+          "column_types": [
+            "INT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT bucket_id, COUNT(*) AS n FROM hcmp_5aabfcdb3e334cd9982521a99704a92d_fact WHERE item_id < 128 GROUP BY bucket_id HAVING COUNT(*) > 1",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "join",
+      "sql": "SELECT f.item_id, d.bucket_label FROM hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact f JOIN hcmp_3f9cc6edbc79434a8b556324ad872bd4_dim d ON f.bucket_id = d.bucket_id WHERE f.item_id < 8 ORDER BY f.item_id",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 8,
+          "rows": [
+            "[[\"number\",\"0\"],[\"string\",\"bucket_00\"]]",
+            "[[\"number\",\"1\"],[\"string\",\"bucket_01\"]]",
+            "[[\"number\",\"2\"],[\"string\",\"bucket_02\"]]",
+            "[[\"number\",\"3\"],[\"string\",\"bucket_03\"]]",
+            "[[\"number\",\"4\"],[\"string\",\"bucket_04\"]]",
+            "[[\"number\",\"5\"],[\"string\",\"bucket_05\"]]",
+            "[[\"number\",\"6\"],[\"string\",\"bucket_06\"]]",
+            "[[\"number\",\"7\"],[\"string\",\"bucket_07\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 8,
+          "rows": [
+            "[[\"number\",\"0\"],[\"string\",\"bucket_00\"]]",
+            "[[\"number\",\"1\"],[\"string\",\"bucket_01\"]]",
+            "[[\"number\",\"2\"],[\"string\",\"bucket_02\"]]",
+            "[[\"number\",\"3\"],[\"string\",\"bucket_03\"]]",
+            "[[\"number\",\"4\"],[\"string\",\"bucket_04\"]]",
+            "[[\"number\",\"5\"],[\"string\",\"bucket_05\"]]",
+            "[[\"number\",\"6\"],[\"string\",\"bucket_06\"]]",
+            "[[\"number\",\"7\"],[\"string\",\"bucket_07\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT f.item_id, d.bucket_label FROM hcmp_5aabfcdb3e334cd9982521a99704a92d_fact f JOIN hcmp_5aabfcdb3e334cd9982521a99704a92d_dim d ON f.bucket_id = d.bucket_id WHERE f.item_id < 8 ORDER BY f.item_id",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "left_join",
+      "sql": "SELECT f.item_id, d.bucket_label FROM hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact f LEFT JOIN hcmp_3f9cc6edbc79434a8b556324ad872bd4_dim d ON f.item_id = d.bucket_id WHERE f.item_id < 68 AND f.item_id >= 62 ORDER BY f.item_id",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 6,
+          "rows": [
+            "[[\"number\",\"62\"],[\"string\",\"bucket_62\"]]",
+            "[[\"number\",\"63\"],[\"string\",\"bucket_63\"]]",
+            "[[\"number\",\"64\"],[\"null\"]]",
+            "[[\"number\",\"65\"],[\"null\"]]",
+            "[[\"number\",\"66\"],[\"null\"]]",
+            "[[\"number\",\"67\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 6,
+          "rows": [
+            "[[\"number\",\"62\"],[\"string\",\"bucket_62\"]]",
+            "[[\"number\",\"63\"],[\"string\",\"bucket_63\"]]",
+            "[[\"number\",\"64\"],[\"null\"]]",
+            "[[\"number\",\"65\"],[\"null\"]]",
+            "[[\"number\",\"66\"],[\"null\"]]",
+            "[[\"number\",\"67\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "STRING_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT f.item_id, d.bucket_label FROM hcmp_5aabfcdb3e334cd9982521a99704a92d_fact f LEFT JOIN hcmp_5aabfcdb3e334cd9982521a99704a92d_dim d ON f.item_id = d.bucket_id WHERE f.item_id < 68 AND f.item_id >= 62 ORDER BY f.item_id",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "subquery",
+      "sql": "SELECT q.item_id, q.amount FROM (SELECT item_id, amount FROM hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact WHERE item_id < 5) q ORDER BY q.item_id",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 5,
+          "rows": [
+            "[[\"number\",\"0\"],[\"number\",\"-250\"]]",
+            "[[\"number\",\"1\"],[\"number\",\"-213\"]]",
+            "[[\"number\",\"2\"],[\"number\",\"-176\"]]",
+            "[[\"number\",\"3\"],[\"number\",\"-139\"]]",
+            "[[\"number\",\"4\"],[\"number\",\"-102\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 5,
+          "rows": [
+            "[[\"number\",\"0\"],[\"number\",\"-250\"]]",
+            "[[\"number\",\"1\"],[\"number\",\"-213\"]]",
+            "[[\"number\",\"2\"],[\"number\",\"-176\"]]",
+            "[[\"number\",\"3\"],[\"number\",\"-139\"]]",
+            "[[\"number\",\"4\"],[\"number\",\"-102\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT q.item_id, q.amount FROM (SELECT item_id, amount FROM hcmp_5aabfcdb3e334cd9982521a99704a92d_fact WHERE item_id < 5) q ORDER BY q.item_id",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "empty_aggregate",
+      "sql": "SELECT COUNT(*), SUM(amount), MIN(amount), MAX(amount), AVG(amount) FROM hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact WHERE item_id < 0",
+      "expected": "success",
+      "ordered": false,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"0\"],[\"null\"],[\"null\"],[\"null\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "BIGINT_TYPE",
+            "BIGINT_TYPE",
+            "BIGINT_TYPE",
+            "DOUBLE_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 1,
+          "rows": [
+            "[[\"number\",\"0\"],[\"null\"],[\"null\"],[\"null\"],[\"null\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "BIGINT_TYPE",
+            "BIGINT_TYPE",
+            "BIGINT_TYPE",
+            "DOUBLE_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT COUNT(*), SUM(amount), MIN(amount), MAX(amount), AVG(amount) FROM hcmp_5aabfcdb3e334cd9982521a99704a92d_fact WHERE item_id < 0",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "ordering_limit",
+      "sql": "SELECT item_id, amount FROM hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact ORDER BY amount DESC, item_id ASC LIMIT 5",
+      "expected": "success",
+      "ordered": true,
+      "endpoints": {
+        "hive": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 5,
+          "rows": [
+            "[[\"number\",\"27\"],[\"number\",\"749\"]]",
+            "[[\"number\",\"1027\"],[\"number\",\"749\"]]",
+            "[[\"number\",\"2027\"],[\"number\",\"749\"]]",
+            "[[\"number\",\"3027\"],[\"number\",\"749\"]]",
+            "[[\"number\",\"4027\"],[\"number\",\"749\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        },
+        "rust": {
+          "status": "success",
+          "expected_match": true,
+          "row_count": 5,
+          "rows": [
+            "[[\"number\",\"27\"],[\"number\",\"749\"]]",
+            "[[\"number\",\"1027\"],[\"number\",\"749\"]]",
+            "[[\"number\",\"2027\"],[\"number\",\"749\"]]",
+            "[[\"number\",\"3027\"],[\"number\",\"749\"]]",
+            "[[\"number\",\"4027\"],[\"number\",\"749\"]]"
+          ],
+          "column_types": [
+            "BIGINT_TYPE",
+            "BIGINT_TYPE"
+          ],
+          "error_category": null
+        }
+      },
+      "reference_sql": "SELECT item_id, amount FROM hcmp_5aabfcdb3e334cd9982521a99704a92d_fact ORDER BY amount DESC, item_id ASC LIMIT 5",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": true,
+        "types_equal": true,
+        "only_hive": [],
+        "only_rust": [],
+        "first_order_difference": null
+      },
+      "passed": true
+    },
+    {
+      "name": "invalid_syntax",
+      "sql": "SELECT 1 +",
+      "expected": "error",
+      "ordered": false,
+      "endpoints": {
+        "hive": {
+          "status": "error",
+          "expected_match": true,
+          "error": {
+            "type": "OperationalError",
+            "message": "TExecuteStatementResp(status=TStatus(statusCode=3, infoMessages=['Server-side error; please check HS2 logs.'], sqlState='42000', errorCode=40000, errorMessage=\"Error while compiling statement: FAILED: ParseException line 1:10 cannot recognize input near '<EOF>' '<EOF>' '<EOF>' in expression specification; Query ID: root_20261217052707_5901cf8c-377e-4739-b6e5-aa41fc32d4d7\"), operationHandle=None)",
+            "truncated": false,
+            "timeout": false
+          },
+          "error_category": "invalid_syntax"
+        },
+        "rust": {
+          "status": "error",
+          "expected_match": true,
+          "error": {
+            "type": "OperationalError",
+            "message": "TExecuteStatementResp(status=TStatus(statusCode=3, infoMessages=None, sqlState='42000', errorCode=1, errorMessage='SQL parse error at token 3: expected identifier'), operationHandle=None)",
+            "truncated": false,
+            "timeout": false
+          },
+          "error_category": "invalid_syntax"
+        }
+      },
+      "reference_sql": "SELECT 1 +",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": null,
+        "types_equal": null,
+        "error_categories_equal": true,
+        "sqlstates_equal": true,
+        "note": "Endpoint-specific SQL error categories and identical present SQLState values required."
+      },
+      "passed": true
+    },
+    {
+      "name": "unknown_column",
+      "sql": "SELECT definitely_missing_column FROM hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact",
+      "expected": "error",
+      "ordered": false,
+      "endpoints": {
+        "hive": {
+          "status": "error",
+          "expected_match": true,
+          "error": {
+            "type": "OperationalError",
+            "message": "TExecuteStatementResp(status=TStatus(statusCode=3, infoMessages=['Server-side error; please check HS2 logs.'], sqlState='42000', errorCode=10004, errorMessage=\"Error while compiling statement: FAILED: SemanticException [Error 10004]: Line 1:7 Invalid table alias or column reference 'definitely_missing_column': (possible column names are: item_id, bucket_id, amount, payload); Query ID: root_20261217052707_475141d8-4332-4230-a625-b12e0efa5174\"), operationHandle=None)",
+            "truncated": false,
+            "timeout": false
+          },
+          "error_category": "unknown_column"
+        },
+        "rust": {
+          "status": "error",
+          "expected_match": true,
+          "error": {
+            "type": "OperationalError",
+            "message": "TExecuteStatementResp(status=TStatus(statusCode=3, infoMessages=None, sqlState='42000', errorCode=1, errorMessage='statement 1: unknown column definitely_missing_column'), operationHandle=None)",
+            "truncated": false,
+            "timeout": false
+          },
+          "error_category": "unknown_column"
+        }
+      },
+      "reference_sql": "SELECT definitely_missing_column FROM hcmp_5aabfcdb3e334cd9982521a99704a92d_fact",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": null,
+        "types_equal": null,
+        "error_categories_equal": true,
+        "sqlstates_equal": true,
+        "note": "Endpoint-specific SQL error categories and identical present SQLState values required."
+      },
+      "passed": true
+    },
+    {
+      "name": "unknown_function",
+      "sql": "SELECT definitely_missing_function(1)",
+      "expected": "error",
+      "ordered": false,
+      "endpoints": {
+        "hive": {
+          "status": "error",
+          "expected_match": true,
+          "error": {
+            "type": "OperationalError",
+            "message": "TExecuteStatementResp(status=TStatus(statusCode=3, infoMessages=['Server-side error; please check HS2 logs.'], sqlState='42000', errorCode=10011, errorMessage='Error while compiling statement: FAILED: SemanticException [Error 10011]: Invalid function definitely_missing_function; Query ID: root_20261217052707_3cc673a2-c3a9-491b-a6a6-25540e96e7a2'), operationHandle=None)",
+            "truncated": false,
+            "timeout": false
+          },
+          "error_category": "unknown_function"
+        },
+        "rust": {
+          "status": "error",
+          "expected_match": true,
+          "error": {
+            "type": "OperationalError",
+            "message": "TExecuteStatementResp(status=TStatus(statusCode=3, infoMessages=None, sqlState='42000', errorCode=1, errorMessage='statement 1: unsupported scalar function definitely_missing_function'), operationHandle=None)",
+            "truncated": false,
+            "timeout": false
+          },
+          "error_category": "unknown_function"
+        }
+      },
+      "reference_sql": "SELECT definitely_missing_function(1)",
+      "comparison": {
+        "same_outcome": true,
+        "values_equal": null,
+        "types_equal": null,
+        "error_categories_equal": true,
+        "sqlstates_equal": true,
+        "note": "Endpoint-specific SQL error categories and identical present SQLState values required."
+      },
+      "passed": true
+    }
+  ],
+  "setup": {
+    "rust": {
+      "status": "success",
+      "tables": [
+        "hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact",
+        "hcmp_3f9cc6edbc79434a8b556324ad872bd4_dim"
+      ]
+    }
+  },
+  "cleanup": {
+    "rust": [
+      {
+        "table": "hcmp_3f9cc6edbc79434a8b556324ad872bd4_dim",
+        "status": "dropped"
+      },
+      {
+        "table": "hcmp_3f9cc6edbc79434a8b556324ad872bd4_fact",
+        "status": "dropped"
+      }
+    ]
+  },
+  "external_files_preserved": true,
+  "summary": {
+    "total": 33,
+    "passed": 33,
+    "type_differences": 0
+  },
+  "sqlstate_limitation": "SQL error categories are checked independently for each endpoint. The three negative cases require identical, present SQLState values as well as matching endpoint-specific SQL error categories; HY000 and 42000 are incompatible.",
+  "client_versions": {
+    "PyHive": "0.7.0",
+    "thrift": "0.22.0"
+  },
+  "finished_utc": "2026-12-17T08:41:35.429854+00:00"
+}

@@ -1,0 +1,62 @@
+{
+  "mode": "negative_category_only",
+  "cli_sha256": "dc6e12e714d21cfbda3d67a75c7b07ecc949085ebd3c88e157d170518a89329f",
+  "archive_sha256": "7cb48ffc2f6d664e2956e7cad147512b172050890f0b1f9c908cc8ed7bc4654b",
+  "cases": [
+    {
+      "path": "ql/src/test/queries/clientnegative/decimal_precision.q",
+      "source_sha256": "2b0a89f33c0673c2e4e976cd79a2df490341478466bccd2b301fa8c03ddf647a",
+      "reference_sha256": "cc93f94f29fb1b21f44c6857b9eacf2552a166b67c04f96fae2cb2be6cab3194",
+      "reference": "FAILED: SemanticException [Error 10029]: Line 3:15 Invalid numerical constant '123456789012345678901234567890.123456789bd'",
+      "observed": "Error: SQL parse error at token 28: [Error 10029]: Invalid numerical constant",
+      "exit": 1,
+      "category_matched": true
+    },
+    {
+      "path": "ql/src/test/queries/clientnegative/decimal_precision_1.q",
+      "source_sha256": "6742f83e4dbe89b675e1c9d479869b541783f215e091052d840e4ca719a03455",
+      "reference_sha256": "4f6761d1263f82704aca021595b620df4c82f664af59c025af624bd942c9a929",
+      "reference": "FAILED: SemanticException [Error 10029]: Line 3:46 Invalid numerical constant '1234567890123456789.0123456789bd'",
+      "observed": "Error: SQL parse error at token 32: [Error 10029]: Invalid numerical constant",
+      "exit": 1,
+      "category_matched": true
+    },
+    {
+      "path": "ql/src/test/queries/clientnegative/default_partition_name.q",
+      "source_sha256": "0a127eba00392d5185921e88964462fe8b67b72a73d3596488d78fd0a0140399",
+      "reference_sha256": "55b1ec7ebd1ed618a9358d58568fbedc2cb7d42f7ce0cdddfc216aa553328ce8",
+      "reference": "FAILED: RuntimeException [Error 10111]: Partition value contains a reserved substring (User value: __HIVE_DEFAULT_PARTITION__ Reserved string: __HIVE_DEFAULT_PARTITION__)",
+      "observed": "Error: statement 2: [Error 10111]: Partition value contains a reserved substring",
+      "exit": 1,
+      "category_matched": true
+    },
+    {
+      "path": "ql/src/test/queries/clientnegative/udf_greatest_error_2.q",
+      "source_sha256": "aab8ba79312cda1615f7909b00c649f42c6cd244eb9287480b6a9174ce031ecf",
+      "reference_sha256": "0fd059e13dda111cf18705d6a48751241bda9cf715e2ca782cab3621002c396b",
+      "reference": "FAILED: SemanticException [Error 10015]: Line 2:7 Arguments length mismatch '1': greatest requires at least 2 arguments, got 1",
+      "observed": "Error: statement 1: invalid argument count for greatest",
+      "exit": 1,
+      "category_matched": true
+    },
+    {
+      "path": "ql/src/test/queries/clientnegative/udf_min.q",
+      "source_sha256": "0b550aa92e44f6d50784f487fb1631f5453ee76f96636d073ba946f73da2a54e",
+      "reference_sha256": "ae8ad11a8a65dc7fac9b8cd88f23147a70b20cdfbb844c847d245b698a5c4613",
+      "reference": "FAILED: UDFArgumentTypeException Cannot support comparison of map<> type or complex type containing map<>.",
+      "observed": "Error: statement 1: MIN/MAX do not support MAP or complex types containing MAP",
+      "exit": 1,
+      "category_matched": true
+    },
+    {
+      "path": "ql/src/test/queries/clientnegative/udf_max.q",
+      "source_sha256": "53716a19ca06bf6cc686c5f7b4c01e2777751b19ca56f2430bb71b02ced18178",
+      "reference_sha256": "ae8ad11a8a65dc7fac9b8cd88f23147a70b20cdfbb844c847d245b698a5c4613",
+      "reference": "FAILED: UDFArgumentTypeException Cannot support comparison of map<> type or complex type containing map<>.",
+      "observed": "Error: statement 1: MIN/MAX do not support MAP or complex types containing MAP",
+      "exit": 1,
+      "category_matched": true
+    }
+  ],
+  "matched": 6
+}

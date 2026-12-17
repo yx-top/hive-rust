@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "mode": "saved_reference_dataset_hash_evidence",
+  "created_utc": "2026-12-17T08:24:31.137098+00:00",
+  "source_report_sha256": "b61b01e304a0fa7c0ed590fdc35100f28474809a6678fa05d117650a28af5bb0",
+  "sql_comparison_sha256": "df4ed3be42dce36819d1c35b3dcfb2cf86b32eb1253097506c65c74b6e1d4f2e",
+  "dataset": {
+    "manifest_sha256": "e19d25652641e098b2be458e4e428e7affa4640ce230843d9b03a287ef3740c9",
+    "rows": 10000,
+    "files": [
+      {
+        "path": "fact/part-00000.tsv",
+        "bytes": 206530,
+        "sha256": "4ef71a747eb05a798f35d072cd3b9dc52a337cf97011ebc0eb4c3a070dabc42c"
+      },
+      {
+        "path": "dimension/part-00000.tsv",
+        "bytes": 822,
+        "sha256": "e700cbef4a7cbc45afa6170168fb46c11b8358358918ada97c7df1ad4584eb04"
+      }
+    ]
+  },
+  "scope": "Extracted from saved pilot evidence whose manifest SHA256 equals the original SQL report. Relative paths identify file roles only. No new original-server execution; local replay validates actual bytes against these hashes."
+}

@@ -1,0 +1,473 @@
+{
+  "format_version": 1,
+  "status": "passed",
+  "mode": "independent_rust_standard_library_hs2",
+  "client": "linux-e2e.py bounded Python BinaryProtocol client",
+  "time_scope": "execute_fetch_all_and_decode_excludes_close_operation",
+  "client_difference": "independent client omits PyHive metadata RPCs and fetches at most 100 rows per page",
+  "comparison_scope": "later Rust-only run; historical Apache/PyHive timings are not a paired comparison",
+  "warmups": 1,
+  "rounds": 5,
+  "python": "3.11.2",
+  "started_utc": "2026-12-17T06:12:23.974080+00:00",
+  "network": "loopback_only",
+  "uid": 10001,
+  "gid": 10001,
+  "historical_reference": {
+    "sha256": "57d3982d96f6a539cb18a65217451eb276648171a516c8653d5678080432183f",
+    "rows": 1000000,
+    "recorded_started_utc": "2026-12-17T05:27:10.210584+00:00",
+    "mode": "paired_hs2",
+    "apache_hive_executed_in_this_run": false,
+    "measurements_are_simultaneous": false
+  },
+  "dataset": {
+    "rows": 1000000,
+    "generator": "hive-rust/tools/perf.py:v1",
+    "files": [
+      {
+        "name": "fact/part-00000.tsv",
+        "bytes": 24653530,
+        "sha256": "3b63ad3f76095aaf0d6edfeac393dabf1bf1a6341ce9247712159353e131de0e"
+      },
+      {
+        "name": "dimension/part-00000.tsv",
+        "bytes": 822,
+        "sha256": "e700cbef4a7cbc45afa6170168fb46c11b8358358918ada97c7df1ad4584eb04"
+      }
+    ]
+  },
+  "historical_data_verification": {
+    "same_row_count": true,
+    "files": [
+      {
+        "name": "fact/part-00000.tsv",
+        "comparable": true,
+        "historical_match": true
+      },
+      {
+        "name": "dimension/part-00000.tsv",
+        "comparable": true,
+        "historical_match": true
+      }
+    ],
+    "manifest_hash_compared": false,
+    "manifest_note": "manifests contain run-specific paths; compare data bytes and SHA-256"
+  },
+  "binary_sha256": "8718a32b1a1b8c1caba1817a520cb13a26419b60aefef30b815fa0a20466c113",
+  "binary_version": "hive-service 0.1.0",
+  "cases": [
+    {
+      "name": "scan",
+      "ordered": false,
+      "sql": "SELECT COUNT(*), SUM(amount) FROM hperf_linux_fact"
+    },
+    {
+      "name": "filter",
+      "ordered": false,
+      "sql": "SELECT COUNT(*), SUM(amount) FROM hperf_linux_fact WHERE amount >= 500 AND bucket_id < 16"
+    },
+    {
+      "name": "group",
+      "ordered": false,
+      "sql": "SELECT bucket_id, COUNT(*), SUM(amount) FROM hperf_linux_fact GROUP BY bucket_id"
+    },
+    {
+      "name": "join",
+      "ordered": false,
+      "sql": "SELECT f.item_id, d.bucket_label FROM hperf_linux_fact f JOIN hperf_linux_dim d ON f.bucket_id = d.bucket_id WHERE f.item_id < 64"
+    },
+    {
+      "name": "sort_limit",
+      "ordered": true,
+      "sql": "SELECT item_id, amount FROM hperf_linux_fact ORDER BY amount DESC, item_id ASC LIMIT 25"
+    }
+  ],
+  "historical_results_verification": {
+    "same_row_count": true,
+    "historical_endpoints_and_rounds_agree": true,
+    "expected_hashes_match": true,
+    "checksum_encoding": "perf.py canonical_rows/checksum as used by the pinned historical report"
+  },
+  "trials": [
+    {
+      "case": "scan",
+      "phase": "warmup",
+      "round": 1,
+      "seconds": 0.763899931,
+      "row_count": 1,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "historical_result_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "warmup",
+      "round": 1,
+      "seconds": 0.686956628,
+      "row_count": 1,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "historical_result_match": true
+    },
+    {
+      "case": "group",
+      "phase": "warmup",
+      "round": 1,
+      "seconds": 0.767507547,
+      "row_count": 64,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "historical_result_match": true
+    },
+    {
+      "case": "join",
+      "phase": "warmup",
+      "round": 1,
+      "seconds": 1.227524241,
+      "row_count": 64,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "historical_result_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "warmup",
+      "round": 1,
+      "seconds": 1.017104056,
+      "row_count": 25,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "historical_result_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 1,
+      "seconds": 0.663340446,
+      "row_count": 1,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "historical_result_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 1,
+      "seconds": 0.713884289,
+      "row_count": 1,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "historical_result_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 1,
+      "seconds": 0.969098986,
+      "row_count": 64,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "historical_result_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 1,
+      "seconds": 1.121188546,
+      "row_count": 64,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "historical_result_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 1,
+      "seconds": 0.875675379,
+      "row_count": 25,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "historical_result_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 2,
+      "seconds": 0.857947019,
+      "row_count": 25,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "historical_result_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 2,
+      "seconds": 1.003401831,
+      "row_count": 64,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "historical_result_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 2,
+      "seconds": 0.86411279,
+      "row_count": 64,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "historical_result_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 2,
+      "seconds": 0.579557067,
+      "row_count": 1,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "historical_result_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 2,
+      "seconds": 0.621999276,
+      "row_count": 1,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "historical_result_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 3,
+      "seconds": 0.612718538,
+      "row_count": 1,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "historical_result_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 3,
+      "seconds": 0.710368869,
+      "row_count": 1,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "historical_result_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 3,
+      "seconds": 0.953111984,
+      "row_count": 64,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "historical_result_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 3,
+      "seconds": 1.176480675,
+      "row_count": 64,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "historical_result_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 3,
+      "seconds": 0.861402077,
+      "row_count": 25,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "historical_result_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 4,
+      "seconds": 0.854468452,
+      "row_count": 25,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "historical_result_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 4,
+      "seconds": 1.196465363,
+      "row_count": 64,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "historical_result_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 4,
+      "seconds": 0.76535738,
+      "row_count": 64,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "historical_result_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 4,
+      "seconds": 0.586030249,
+      "row_count": 1,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "historical_result_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 4,
+      "seconds": 0.614439809,
+      "row_count": 1,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "historical_result_match": true
+    },
+    {
+      "case": "scan",
+      "phase": "measured",
+      "round": 5,
+      "seconds": 0.617183106,
+      "row_count": 1,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "6e3942bd9fdadc7939a556f76d31fddbcbe291c3c4a4c9f1bc41eba183938e7e",
+      "historical_result_match": true
+    },
+    {
+      "case": "filter",
+      "phase": "measured",
+      "round": 5,
+      "seconds": 0.579363066,
+      "row_count": 1,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "9e1d6eb2ea4681d181f50dd238f75b4a4dd526bb6531a44936c9f0796f090dde",
+      "historical_result_match": true
+    },
+    {
+      "case": "group",
+      "phase": "measured",
+      "round": 5,
+      "seconds": 0.862500733,
+      "row_count": 64,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "aa6984e8c6de65cdcfd5349461cb3fa48b6e8bcd8b30ab2886a74fff507dade5",
+      "historical_result_match": true
+    },
+    {
+      "case": "join",
+      "phase": "measured",
+      "round": 5,
+      "seconds": 1.004038865,
+      "row_count": 64,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "4f2faaf3fd06e9175a96e450bcad5da9c35038035638f3fc71381702484991e5",
+      "historical_result_match": true
+    },
+    {
+      "case": "sort_limit",
+      "phase": "measured",
+      "round": 5,
+      "seconds": 0.932147426,
+      "row_count": 25,
+      "status": "ok",
+      "expected_match": true,
+      "result_sha256": "4408421a12e62cbfae0ec9f54e96cb912a6440fcfe43019286fbe68c510e317e",
+      "historical_result_match": true
+    }
+  ],
+  "statistics": {
+    "scan": {
+      "valid_rounds": 5,
+      "min_seconds": 0.612718538,
+      "median_seconds": 0.617183106,
+      "mean_seconds": 0.625936235,
+      "p95_seconds": 0.655072212,
+      "max_seconds": 0.663340446
+    },
+    "filter": {
+      "valid_rounds": 5,
+      "min_seconds": 0.579363066,
+      "median_seconds": 0.586030249,
+      "mean_seconds": 0.633840708,
+      "p95_seconds": 0.713181205,
+      "max_seconds": 0.713884289
+    },
+    "group": {
+      "valid_rounds": 5,
+      "min_seconds": 0.76535738,
+      "median_seconds": 0.86411279,
+      "mean_seconds": 0.8828363746,
+      "p95_seconds": 0.9659015856,
+      "max_seconds": 0.969098986
+    },
+    "join": {
+      "valid_rounds": 5,
+      "min_seconds": 1.003401831,
+      "median_seconds": 1.121188546,
+      "mean_seconds": 1.100315056,
+      "p95_seconds": 1.1924684254,
+      "max_seconds": 1.196465363
+    },
+    "sort_limit": {
+      "valid_rounds": 5,
+      "min_seconds": 0.854468452,
+      "median_seconds": 0.861402077,
+      "mean_seconds": 0.8763280706000001,
+      "p95_seconds": 0.9208530166,
+      "max_seconds": 0.932147426
+    }
+  },
+  "server_shutdown": {
+    "exit_code": 0,
+    "seconds": 0.004,
+    "idle_connection_closed": true,
+    "rpc_and_admin_closed": true
+  },
+  "finished_utc": "2026-12-17T06:12:52.042353+00:00"
+}

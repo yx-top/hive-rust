@@ -1,0 +1,22 @@
+[package]
+name = "hive-exec"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde_json = { version = "1", features = ["float_roundtrip", "arbitrary_precision"] }
+anyhow = "1"
+arrow = { version = "59", default-features = false }
+orc-rust = { version = "0.9", default-features = false }
+parquet = { version = "59", default-features = false, features = ["arrow", "snap", "flate2-zlib-rs"] }
+hive-metastore = { path = "../metastore" }
+hive-sql = { path = "../sql" }
+hive-webhdfs = { path = "../webhdfs" }
+tempfile = "3"
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+prost = "0.13"
+
+[lints]
+workspace = true
